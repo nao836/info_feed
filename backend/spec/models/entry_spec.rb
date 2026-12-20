@@ -7,7 +7,7 @@ RSpec.describe Entry, type: :model do
 
   it "求人は job_posting と一緒に作れる" do
     entry = create(:entry, :job)
-    expect(entry.job_posting.company_name).to eq "架空株式会社"
+    expect(entry.job_posting.company_name).to start_with "サンプル企業"
   end
 
   describe "バリデーション" do

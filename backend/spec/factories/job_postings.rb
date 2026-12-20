@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :job_posting do
     entry { association :entry, kind: "job" }
-    company_name { "架空株式会社" }
+    sequence(:company_name) { |n| "サンプル企業#{n}" }
   end
 end
