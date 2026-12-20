@@ -38,7 +38,7 @@
 | 1-1 | フロントの構成を決める | 完了 | 決定ログ 2026-12-20 |
 | 1-2 | 求人メールの実物を受け取って分析する | 次 | 3サイト1通ずつ。`.eml` はリポジトリの外の `~/info_feed_samples/` に置く。分析結果（差出人・本文の構造・会社名と画像が取れるか）は設計書7章に書く。個人情報は Claude が本文を読める形に戻してから伏せる（ユーザーは `.eml` をそのまま渡す） |
 | 1-3 | Gmail への接続方法を決める（Gmail API か IMAP か） | 未着手 | OAuth の「テスト」状態ではリフレッシュトークンが7日で切れるという話がある（推測・要確認）。公式ドキュメントで確かめてから提案する。Google Cloud の設定はユーザーが行う |
-| 1-4 | 土台を作る: `rails new backend --api`、`npm create vite frontend`、MySQL（Docker）、Vite proxy | 未着手 | ポートは他のアプリと重ならないように決める（CLAUDE.md）。gitleaks（秘密情報の自動チェック）を pre-commit フックで入れる。環境と起動手順を CLAUDE.md と README の「セットアップ」に書く |
+| 1-4 | 土台を作る: `rails new backend --api`、`npm create vite frontend`、MySQL（Docker）、Vite proxy | 未着手 | ポートは他のアプリと重ならないように決める（CLAUDE.md）。gitleaks（秘密情報の自動チェック）は 2026-12-20 に先に導入済み。環境と起動手順を CLAUDE.md と README の「セットアップ」に書く |
 | 1-5 | sources / entries / job_postings を作り、ダミーデータでタイムライン画面を作る | 未着手 | メールの取得はあとで差し込む |
 | 1-6 | Gmail からの取得とパーサーを実装する | 未着手 | パーサーは個人情報を伏せたサンプルメールを fixture にしてテストする |
 

@@ -15,6 +15,8 @@ info_feed/
 ├── README.md     アプリの概要（公開向け）
 ├── CLAUDE.md     構成と開発ルール（このファイル）
 ├── .gitignore    秘密情報・実物のメール・依存物を除外する
+├── .githooks/
+│   └── pre-commit gitleaks でステージした差分の秘密情報を調べる
 ├── docs/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
@@ -49,3 +51,6 @@ info_feed/
 - push は勝手にしない。区切りのよいタイミング（土台ができた、1つの機能が動いた など）で Claude から提案し、ユーザーの了承を得てから行う
 - 次のものはコミットしない: `HANDOFF.md`（作る場合は使い捨ての引き継ぎメモ）、`.env`、`master.key` などの鍵、Google OAuth のクライアント情報・トークン、実際のメール（`.eml`）、本物の個人情報。`.gitignore` で除外しているが、それに頼らず毎回確かめる
 - コミットの作者のメールは GitHub の noreply アドレスを使う（設定済み）
+- コミットの直前に gitleaks（秘密情報を見つけるツール）が自動で動く（`.githooks/pre-commit`）。止められたら中身を確かめて直す。フックを飛ばす `--no-verify` は使わない
+  - 有効にする設定: `git config core.hooksPath .githooks`（クローンし直したらもう一度実行する）。gitleaks 本体は `~/.local/bin/gitleaks`（v8.30.1、GitHub のリリースから導入）
+  - gitleaks は個人情報（名前や本文中のメールアドレス）は見つけにくい。fixture に実際のメールの中身が入っていないかは目で確かめる

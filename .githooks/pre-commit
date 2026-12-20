@@ -1,0 +1,17 @@
+#!/bin/sh
+# コミットの直前に、ステージした差分に秘密情報（API キー・トークン・秘密鍵など）がないかを gitleaks で調べる。
+# 有効にする: git config core.hooksPath .githooks
+# わざとコミットするテスト用のダミー値は、その行に gitleaks:allow のコメントを付ける。
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks が見つからないため、コミットを止めました。" >&2
+  echo "  インストール: https://github.com/gitleaks/gitleaks/releases" >&2
+  exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --verbose --no-banner
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "pre-commit: 秘密情報の可能性がある箇所が見つかったため、コミットを止めました（上の表示を確認）。" >&2
+  exit 1
+fi
