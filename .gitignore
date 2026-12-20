@@ -1,0 +1,35 @@
+# ===== 秘密情報（公開リポジトリなので絶対にコミットしない） =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+**/config/master.key
+**/config/credentials/*.key
+# Google OAuth のクライアント情報・トークン
+client_secret*.json
+credentials.json
+token.json
+token.yaml
+
+# ===== 実際に受け取ったメール（個人情報を含む） =====
+# 実物はリポジトリの外（~/info_feed_samples/）に置く。念のためここでも除外する
+*.eml
+mail_samples/
+
+# ===== 依存・ビルド結果・ログ =====
+node_modules/
+dist/
+log/
+tmp/
+coverage/
+
+# ===== エディタ・OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ===== Claude Code の個人設定 =====
+.claude/settings.local.json
