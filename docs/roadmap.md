@@ -14,7 +14,8 @@
 - Gmail API の設定が済み、求人メールの形式を分析した（[設計書 7章](design.md#求人メールの分析2026-12-20実物を-gmail-api-で取得して確認)）
 - 分析で出た設計の判断（重複の扱い・件数だけのメール・サムネイル）も決めた（設計書の決定ログ）
 - 土台（Rails API・Vite・MySQL）ができた。起動手順は CLAUDE.md の「環境」
-- 次の作業: 1-5「データモデルとダミーデータでタイムライン画面を作る」
+- 2026-12-20 から、作業は GitHub の issue と PR で進める（CLAUDE.md の「issue と PR の進め方」）
+- 次の作業: [#2 データモデル](https://github.com/nao836/info_feed/issues/2)
 
 ## フェーズ
 
@@ -34,24 +35,25 @@
 - タイムライン画面で新しい順に読め、カテゴリ・ソースで絞り込め、元の求人ページを開ける
 - 手元（ローカル）で Basic 認証付きで動く
 
-### 作業の順番
+### ここまでの作業（issue で管理する前）
 
-| # | 作業 | 状態 | メモ |
-|---|---|---|---|
-| 1-1 | フロントの構成を決める | 完了 | 決定ログ 2026-12-20 |
-| 1-2 | Gmail API を設定する（接続方法は Gmail API・Personal モードに決定） | 完了 | ユーザーが [手順書](setup/gmail-api.md) に沿って設定する。クライアントの JSON はリポジトリの外の `~/.config/info_feed/` に置く |
-| 1-3 | API で求人メールの実物を取得して分析する | 完了 | リポジトリの外に置く使い捨ての Ruby スクリプトで、3サイト1通ずつ `~/info_feed_samples/` に保存する。分析結果（差出人・本文の構造・会社名と画像が取れるか）は設計書7章に書く。個人情報は Claude が伏せて fixture にする |
-| 1-4 | 土台を作る: `rails new backend --api`、`npm create vite frontend`、MySQL（Docker）、Vite proxy | 完了 | ポートは他のアプリと重ならないように決める（CLAUDE.md）。gitleaks（秘密情報の自動チェック）は 2026-12-20 に先に導入済み。環境と起動手順を CLAUDE.md と README の「セットアップ」に書く |
-| 1-5 | sources / entries / job_postings を作り、ダミーデータでタイムライン画面を作る | 次 | メールの取得はあとで差し込む |
-| 1-6 | Gmail からの取得とパーサーを実装する | 未着手 | パーサーは個人情報を伏せたサンプルメールを fixture にしてテストする |
-
-### 区切り（push・ADR を提案するタイミングの目安）
-
-| 区切り | push | ADR の候補 |
+| # | 作業 | 状態 |
 |---|---|---|
-| 1-4 が終わった（土台が動いた） | 初回の push（GitHub に公開リポジトリを作る）。先に CI を作る（済） | 0001 フロントの構成（済）、0002 依存の導入ルール（済） |
-| 1-5 が終わった（画面が動いた） | する | データモデル（sources / entries / job_postings） |
-| 1-6 が終わった（フェーズ1が完成した） | する | 求人はメールから取る方針、Gmail への接続方法、サムネイルの決め方 |
+| 1-1 | フロントの構成を決める | 完了 → [ADR 0001](adr/0001-frontend-stack.md) |
+| 1-2 | Gmail API を設定する（Personal モード、[手順書](setup/gmail-api.md)） | 完了 |
+| 1-3 | API で求人メールの実物を取得して分析する（[設計書 7章](design.md#求人メールの分析2026-12-20実物を-gmail-api-で取得して確認)） | 完了 |
+| 1-4 | 土台を作る（Rails API・Vite・MySQL）、CI・Dependabot、GitHub に公開 | 完了 → [ADR 0002](adr/0002-dependency-policy.md) |
+
+### これからの作業（[マイルストーン「フェーズ1」](https://github.com/nao836/info_feed/milestone/1)）
+
+細かい作業の状態は issue で管理する。進め方は CLAUDE.md の「issue と PR の進め方」。
+
+| 段階 | issue | 区切り（ADR の候補） |
+|---|---|---|
+| 進め方を決める | [#1](https://github.com/nao836/info_feed/issues/1) | - |
+| ダミーデータで画面が動く | [#2](https://github.com/nao836/info_feed/issues/2) データモデル → [#3](https://github.com/nao836/info_feed/issues/3) seed → [#4](https://github.com/nao836/info_feed/issues/4) API → [#5](https://github.com/nao836/info_feed/issues/5) 画面 | データモデル（sources / entries / job_postings） |
+| メールが入る | [#6](https://github.com/nao836/info_feed/issues/6) Gmail API → [#7](https://github.com/nao836/info_feed/issues/7) パーサー → [#8](https://github.com/nao836/info_feed/issues/8) 定期取り込み | [#10](https://github.com/nao836/info_feed/issues/10) Gmail API（Personal モード） |
+| 本人だけが見られる | [#9](https://github.com/nao836/info_feed/issues/9) Basic 認証 | - |
 
 ## この先の展望
 

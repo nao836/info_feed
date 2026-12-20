@@ -281,3 +281,4 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | 同じ求人のメールがまた届いたら1件のまま先頭に上げる（published_at を更新）。件数だけのメールは `kind: notice` のお知らせとして並べる |
 | 2026-12-20 | フェーズ1では og:image を取りに行かず、画像は URL の参照だけ。Green はアイコン。画像が読み込めないときは画面でアイコンに切り替える || 2026-12-20 | 土台を作成: Rails 8.1.4.1（API モード、MySQL）、Vite 8 + React 19 + TS 7。`rails new` では使わない機能（Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・CI・jbuilder）を外した。デプロイ方法が決まったら Dockerfile などを足す。CI は push のときにリポジトリ直下に作る |
 | 2026-12-20 | ポート: MySQL 3308・Rails 3001・Vite 5174。Ruby は 4.0.7 の脆弱性（CVE-2026-132825）のため 4.0.10 にした || 2026-12-20 | CI（GitHub Actions）と Dependabot を作成。アクションはコミット SHA で固定し、Dependabot は cooldown 7日 → [ADR 0002](adr/0002-dependency-policy.md) |
+| 2026-12-20 | 開発は GitHub の issue → PR で進める。main は保護（PR 必須・CI 必須・管理者にも適用）。マージはユーザーが行う |
