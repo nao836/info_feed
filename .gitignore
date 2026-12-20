@@ -31,5 +31,8 @@ coverage/
 Thumbs.db
 *.swp
 
+# ===== 手元だけで使うメモ（公開しない） =====
+HANDOFF.md
+
 # ===== Claude Code の個人設定 =====
 .claude/settings.local.json

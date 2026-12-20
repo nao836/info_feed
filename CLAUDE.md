@@ -3,7 +3,7 @@
 自分専用の情報収集ツール。アプリの概要は `README.md`、このファイルには構成と開発のルールを書く。
 
 最初に読むこと:
-- `HANDOFF.md`: これまでの経緯と次の作業
+- `HANDOFF.md`: これまでの経緯と次の作業（手元だけのファイル。Git には入れない）
 - `docs/design.md`: 要件・構成・データモデル・未決事項（設計書）
 
 ## 構成
@@ -14,10 +14,11 @@
 info_feed/
 ├── README.md     アプリの概要（公開向け）
 ├── CLAUDE.md     構成と開発ルール（このファイル）
-├── HANDOFF.md    経緯と次の作業（セッションの引き継ぎ用）
+├── HANDOFF.md    経緯と次の作業（セッションの引き継ぎ用。非公開: .gitignore で除外）
 ├── .gitignore    秘密情報・実物のメール・依存物を除外する
 ├── docs/
-│   └── design.md 設計書（要件・データモデル・決定ログ）
+│   ├── design.md 設計書（要件・データモデル・決定ログ）
+│   └── adr/      ADR（実装が終わった決定の記録）。書式は template.md
 ├── backend/      （予定）Rails API モード: 取得・解析・保存、JSON API、Basic 認証
 └── frontend/     （予定）Vite + React + TypeScript + TanStack Query + TanStack Router（CSR）
 ```
@@ -30,6 +31,7 @@ info_feed/
 ## 開発ルール
 
 - 設計を変えたら `docs/design.md` を直し、末尾の「決定ログ」に1行足す
+- 決定ログの項目は、その決定の実装が終わった時点で `docs/adr/NNNN-タイトル.md` に ADR（Architecture Decision Record: 決定の背景・内容・影響を1件1ファイルで残す記録）として書く。書いたら決定ログの行に ADR へのリンクを付ける
 - 新しい情報源を足すときは、先に利用規約と robots.txt を確認して `docs/design.md` の4章に書く。スクレイピングを禁止しているサイト（Findy など）のページには自動でアクセスしない
 - 外部サイトへのアクセスは少なく保つ（1件につき1回まで）。画像は保存せず URL を参照する
 - Gmail の権限は読み取り専用に絞る。認証情報・パスワードは Rails credentials か環境変数に置き、Git に入れない
@@ -41,5 +43,6 @@ info_feed/
 
 - GitHub の公開リポジトリにする想定（ポートフォリオ用）。コミットしたものは全世界に公開されると考える
 - コミットは作業の区切りごとにこまめにする。コミットの前に `git status` と `git diff --cached` で中身を確認する
-- 次のものはコミットしない: `.env`、`master.key` などの鍵、Google OAuth のクライアント情報・トークン、実際のメール（`.eml`）、本物の個人情報。`.gitignore` で除外しているが、それに頼らず毎回確かめる
+- push は勝手にしない。区切りのよいタイミング（土台ができた、1つの機能が動いた など）で Claude から提案し、ユーザーの了承を得てから行う
+- 次のものはコミットしない: `HANDOFF.md`、`.env`、`master.key` などの鍵、Google OAuth のクライアント情報・トークン、実際のメール（`.eml`）、本物の個人情報。`.gitignore` で除外しているが、それに頼らず毎回確かめる
 - コミットの作者のメールは GitHub の noreply アドレスを使う（設定済み）
