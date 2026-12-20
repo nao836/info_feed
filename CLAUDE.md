@@ -21,6 +21,7 @@ info_feed/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
 │   ├── setup/     設定手順書（gmail-api.md: Google Cloud・Gmail API）
+│   ├── dependency-policy.md 依存・ツールの導入ポリシー
 │   └── adr/       ADR（実装が終わった決定の記録）。書式は template.md
 ├── backend/      （予定）Rails API モード: 取得・解析・保存、JSON API、Basic 認証
 └── frontend/     （予定）Vite + React + TypeScript + TanStack Query + TanStack Router（CSR）
@@ -28,10 +29,20 @@ info_feed/
 
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く
 - Google の OAuth クライアントの JSON とトークンは、リポジトリの外の `~/.config/info_feed/` に置く（権限は 600）。中身を表示したり会話に出したりしない
-- 環境（バージョン・ポート）と起動手順は、土台を作ったら書く。Claude 向けはこのファイルの「環境」、読む人向けは README の「セットアップ」
 
-- 環境（Ruby / Node / Docker / MySQL）は `~/projects/frontend_study/CLAUDE.md` の「環境」と同じものを使う想定。使ったバージョンは、構築したらこの CLAUDE.md に書く
+## 環境
+
+確認日: 2026-12-20（バージョンを上げたらここも直す）。起動手順とポートは、土台を作ったらここに書く（読む人向けは README の「セットアップ」）
+
+| 対象 | バージョン | 入手元・管理 |
+|---|---|---|
+| Ruby / Bundler | 4.0.7 / 4.0.22 | rbenv（`frontend_study` と同じ） |
+| Node.js / npm | v26.13.1 / 11.20.0 | nvm（`frontend_study` と同じ） |
+| gitleaks | 8.30.1 | GitHub の公式リリース（チェックサム確認済み）→ `~/.local/bin/gitleaks`。2026-12-20 導入 |
+
+- Docker・MySQL は `~/projects/frontend_study/CLAUDE.md` の「環境」と同じものを使う想定
 - ポートは他のアプリ（sample_app: MySQL 3306、frontend_study: MySQL 3307・Rails 3000・Vite 5173）と重ならないように決める
+- リポジトリの外に入れたツールは、この表に版・入手元・導入日を書く
 
 ## 開発ルール
 
@@ -54,5 +65,14 @@ info_feed/
 - 次のものはコミットしない: `HANDOFF.md`（作る場合は使い捨ての引き継ぎメモ）、`.env`、`master.key` などの鍵、Google OAuth のクライアント情報・トークン、実際のメール（`.eml`）、本物の個人情報。`.gitignore` で除外しているが、それに頼らず毎回確かめる
 - コミットの作者のメールは GitHub の noreply アドレスを使う（設定済み）
 - コミットの直前に gitleaks（秘密情報を見つけるツール）が自動で動く（`.githooks/pre-commit`）。止められたら中身を確かめて直す。フックを飛ばす `--no-verify` は使わない
-  - 有効にする設定: `git config core.hooksPath .githooks`（クローンし直したらもう一度実行する）。gitleaks 本体は `~/.local/bin/gitleaks`（v8.30.1、GitHub のリリースから導入）
+  - 有効にする設定: `git config core.hooksPath .githooks`（クローンし直したらもう一度実行する）。gitleaks 本体は「環境」の表を参照
   - gitleaks は個人情報（名前や本文中のメールアドレス）は見つけにくい。fixture に実際のメールの中身が入っていないかは目で確かめる
+
+## 依存・ツールの導入
+
+詳しくは `docs/dependency-policy.md`。要点:
+
+- 新しい gem・npm パッケージ・ツールは、**すべて事前に了承を得てから入れる**。必要性・入手元・最終リリース・利用者数・既知の脆弱性・ライセンス・公開からの日数を表にして示す
+- 基準: 最終リリースが1年以内、公開から7日以上たった版（脆弱性の修正は例外）
+- 入手元は rubygems.org・npm レジストリ・Ubuntu 公式・公式の GitHub リリース（チェックサムを確認）に限る。`curl ... | sh`、`sudo` での gem や npm の導入、知らないパッケージの `npx` はしない
+- ロックファイル（`Gemfile.lock`・`package-lock.json`）をコミットする
