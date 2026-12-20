@@ -20,12 +20,14 @@ info_feed/
 ├── docs/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
+│   ├── setup/     設定手順書（gmail-api.md: Google Cloud・Gmail API）
 │   └── adr/       ADR（実装が終わった決定の記録）。書式は template.md
 ├── backend/      （予定）Rails API モード: 取得・解析・保存、JSON API、Basic 認証
 └── frontend/     （予定）Vite + React + TypeScript + TanStack Query + TanStack Router（CSR）
 ```
 
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く
+- Google の OAuth クライアントの JSON とトークンは、リポジトリの外の `~/.config/info_feed/` に置く（権限は 600）。中身を表示したり会話に出したりしない
 - 環境（バージョン・ポート）と起動手順は、土台を作ったら書く。Claude 向けはこのファイルの「環境」、読む人向けは README の「セットアップ」
 
 - 環境（Ruby / Node / Docker / MySQL）は `~/projects/frontend_study/CLAUDE.md` の「環境」と同じものを使う想定。使ったバージョンは、構築したらこの CLAUDE.md に書く
