@@ -267,16 +267,16 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | 利用者は本人だけ。AWS に置く場合は Basic 認証をかける |
 | 2026-12-20 | 求人（フェーズ1）を先に完成させ、IT・趣味は後から拡張する |
 | 2026-12-20 | CSR で構成する。サムネイルは「埋め込み画像 → og:image → アイコン」の順で決め、URL を参照するだけにする |
-| 2026-12-20 | フロントは Vite 8 + React + TypeScript + TanStack Query + TanStack Router で確定。React Compiler は使わない（Next.js・React Router v7・Inertia Rails と比較して決定） |
+| 2026-12-20 | フロントは Vite 8 + React + TypeScript + TanStack Query + TanStack Router で確定。React Compiler は使わない（Next.js・React Router v7・Inertia Rails と比較して決定） → [ADR 0001](adr/0001-frontend-stack.md) |
 | 2026-12-20 | Git で管理し、ポートフォリオ用に GitHub の公開リポジトリにする。秘密情報と実際のメールはコミットしない |
 | 2026-12-20 | HANDOFF.md は非公開（手元だけ）にする。履歴からも取り除いた |
 | 2026-12-20 | 決定ログの項目は、実装が終わった時点で `docs/adr/` に ADR として残す |
 | 2026-12-20 | HANDOFF.md は引き継ぎ用の使い捨てとして削除し、実装の順番・状態・展望は `docs/roadmap.md` にまとめる。ADR は区切りのよいタイミングで Claude が作成を提案する |
 | 2026-12-20 | ADR の書式は MADR 4.0 を日本語にして簡略化したもの。本文は日本語、ファイル名は英語。規約調査（4章）はフェーズ2の着手時に `docs/sources.md` に分ける。求人メールの個人情報は Claude が伏せる。土台作りのときに gitleaks を入れる |
-| 2026-12-20 | gitleaks を pre-commit フックで導入（土台作りより前倒し）。フックは `.githooks/` に置いてリポジトリで管理する |
+| 2026-12-20 | gitleaks を pre-commit フックで導入（土台作りより前倒し）。フックは `.githooks/` に置いてリポジトリで管理する → [ADR 0002](adr/0002-dependency-policy.md) |
 | 2026-12-20 | Gmail への接続は Gmail API（Personal モードの OAuth クライアント）。実物のメールも API で取得してフォーマットを確認する（作業 1-2 と 1-3 の順番を入れ替え） |
-| 2026-12-20 | 依存・ツールの導入ポリシーを決定（`docs/dependency-policy.md`）: すべて事前了承、最終リリース1年以内、公開から7日以上、公式の入手元のみ |
-| 2026-12-20 | 導入ポリシーを修正: 「最終リリース1年以内」は直接の依存に当てはめ、間接の依存はアーカイブと既知の脆弱性を確かめる。小さく安定したものは例外にしてよい |
+| 2026-12-20 | 依存・ツールの導入ポリシーを決定（`docs/dependency-policy.md`）: すべて事前了承、最終リリース1年以内、公開から7日以上、公式の入手元のみ → [ADR 0002](adr/0002-dependency-policy.md) |
+| 2026-12-20 | 導入ポリシーを修正: 「最終リリース1年以内」は直接の依存に当てはめ、間接の依存はアーカイブと既知の脆弱性を確かめる。小さく安定したものは例外にしてよい → [ADR 0002](adr/0002-dependency-policy.md) |
 | 2026-12-20 | 取り込む求人メールは「企業からの個別スカウト・メッセージ」と「スカウトのまとめ」。おすすめ求人・選考の連絡・リマインド・イベントやメルマガは取り込まない。メッセージ本文は保存しない |
 | 2026-12-20 | 同じ求人のメールがまた届いたら1件のまま先頭に上げる（published_at を更新）。件数だけのメールは `kind: notice` のお知らせとして並べる |
 | 2026-12-20 | フェーズ1では og:image を取りに行かず、画像は URL の参照だけ。Green はアイコン。画像が読み込めないときは画面でアイコンに切り替える || 2026-12-20 | 土台を作成: Rails 8.1.4.1（API モード、MySQL）、Vite 8 + React 19 + TS 7。`rails new` では使わない機能（Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・CI・jbuilder）を外した。デプロイ方法が決まったら Dockerfile などを足す。CI は push のときにリポジトリ直下に作る |
