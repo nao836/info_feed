@@ -1,0 +1,26 @@
+# 依存の更新を知らせる（docs/dependency-policy.md）
+# cooldown: 公開から7日たった版だけを提案する（7日ルール）。脆弱性の修正（セキュリティ更新）は待たずに提案される
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /backend
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

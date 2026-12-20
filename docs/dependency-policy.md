@@ -32,6 +32,7 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | npm | 公式の npm レジストリ | `package.json` に書いて `npm install`。`package-lock.json` をコミットする。ロックファイルどおりに入れるときは `npm ci` |
 | apt | Ubuntu の公式リポジトリ | OS の基本的なツールだけに使う。apt の版が古い場合は、公式のリリースから入れる（例: gitleaks は apt だと 8.16 で古かった） |
 | 単体のツール | 公式の GitHub リリース | **チェックサムを確かめてから**入れる。置き場所は `~/.local/bin`（`sudo` を使わない） |
+| GitHub Actions のアクション | GitHub の公式（`actions/*`）や、言語の公式（`ruby/setup-ruby`） | 版のすり替えを防ぐため、タグではなく**コミット SHA で固定**し、コメントに版を書く。CI でダウンロードするツールも、チェックサムをワークフローに書いて確かめる |
 
 やらないこと:
 - `curl ... | sh` のように、ダウンロードしたスクリプトを中身を見ずにそのまま実行する
@@ -53,7 +54,8 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 |---|---|
 | npm | `frontend/.npmrc` に `min-release-age=7` を書いた（2026-12-20。ロックファイルの全パッケージが公開から7日以上になることを確認済み） |
 | gem | 自動の仕組みは確かめていない。`bundle lock` のあと全 gem の公開日を調べ、7日未満のものは `backend/Gemfile` の末尾で一時的に上限を付ける（次に依存を更新するときに外す） |
-| 単体のツール | GitHub リリースの公開日を見る |
+| 単体のツール・GitHub Actions | GitHub リリースの公開日を見る |
+| Dependabot | `.github/dependabot.yml` の `cooldown.default-days: 7` で、公開から7日たった版だけを提案させる（セキュリティ更新は待たずに提案される） |
 
 - **例外**: 脆弱性を直すための版は、7日待たずに入れてよい（npm は `min-release-age-exclude` でそのパッケージだけ外す）
 

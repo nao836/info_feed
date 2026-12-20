@@ -15,6 +15,9 @@ info_feed/
 ├── .gitignore    秘密情報・実物のメール・依存物を除外する
 ├── .githooks/
 │   └── pre-commit gitleaks でステージした差分の秘密情報を調べる
+├── .github/
+│   ├── workflows/ci.yml  CI: Brakeman・bundler-audit・RuboCop・RSpec・oxlint・build・npm audit・gitleaks
+│   └── dependabot.yml    依存の更新の知らせ（cooldown 7日）
 ├── docs/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
@@ -30,7 +33,7 @@ info_feed/
     └── vite.config.ts ポート 5174、/api を Rails に転送
 ```
 
-- `rails new` で外した機能: Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・GitHub CI・jbuilder（理由は設計書の決定ログ）
+- `rails new` で外した機能: Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・jbuilder（理由は設計書の決定ログ）。CI は `rails new` のものではなく、リポジトリ直下の `.github/` に自分で作った
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く（取得用の使い捨てスクリプトも `~/info_feed_samples/tools/`）
 - Google の OAuth クライアントの JSON とトークンは、リポジトリの外の `~/.config/info_feed/` に置く（権限は 600）。中身を表示したり会話に出したりしない
 
