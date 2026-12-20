@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_133346) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_140716) do
   create_table "entries", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "source_id", null: false
     t.string "kind", null: false
@@ -22,7 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_133346) do
     t.datetime "published_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["published_at"], name: "index_entries_on_published_at"
+    t.index ["published_at", "id"], name: "index_entries_on_published_at_and_id"
     t.index ["source_id", "external_id"], name: "index_entries_on_source_id_and_external_id", unique: true
   end
 

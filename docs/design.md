@@ -242,7 +242,23 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 └───────────────────────────────┘
 ```
 
-- 新しい順。件数が増えたら無限スクロールかページ送りにする（未決）
+- 新しい順。**無限スクロール**で、下までスクロールしたら続きを読む（2026-12-20 決定）
+
+### タイムラインの API
+
+`GET /api/entries`（Rails。画面からは Vite の proxy 経由で呼ぶ）
+
+| パラメーター | 内容 |
+|---|---|
+| `category` | `job` / `it` / `hobby` で絞り込む（省略できる） |
+| `source` | 情報源の `key`（例: `paiza`）で絞り込む（省略できる） |
+| `cursor` | 前のレスポンスの `next_cursor`。続きのページを読む |
+
+- 並び順は `published_at` の降順、同じなら `id` の降順。1回 20 件
+- ページ送りは**カーソル方式**（前のページの最後の1件より古いものを返す）。読んでいる途中で新しい求人が先頭に入っても、同じ求人が二重に出たり抜けたりしない。最後のページは `next_cursor` が `null`
+- レスポンス: `{ "entries": [...], "next_cursor": "..." }`。1件は id・kind・title・url・thumbnail_url・published_at・company_name（求人以外は null）・source（key・name・icon_url）
+- 間違った指定（決まった値以外・存在しない source・壊れたカーソル）は **400**。エラーは RFC 9457（Problem Details）の形（`application/problem+json`、title・status・detail と、原因のパラメーター名 `parameter`）。知らないパラメーターは無視する
+- 絞り込みなどはラフに作ってあり、画面を作りながら作り込む
 
 ## 10. デプロイ（未決）
 
@@ -288,3 +304,4 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | 開発は GitHub の issue → PR で進める。main は保護（PR 必須・CI 必須・管理者にも適用）。マージはユーザーが行う |
 | 2026-12-20 | issue と PR のテンプレートを Markdown で作る（Issue forms は使わない。issue の多くは `gh` で作るため）。PR のタイトルとコミットの件名は `<種類>: <何をしたか>` にそろえる |
 | 2026-12-20 | データモデルを確定（#2）: sources に `key` を追加、URL は 2048 文字、job_postings は会社名だけで始める、種類は文字列＋enum |
+| 2026-12-20 | タイムラインは無限スクロール。API はカーソル方式で 20 件ずつ、間違った指定は 400（RFC 9457）、知らないパラメーターは無視（#4） |
