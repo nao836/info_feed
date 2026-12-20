@@ -9,7 +9,7 @@
 
 ## 今の状態
 
-- 設計書・README・Git リポジトリ（手元のみ。GitHub にはまだ push していない）がある。コードはまだない
+- GitHub の公開リポジトリ（https://github.com/nao836/info_feed ）に push 済み（2026-12-20）。CI（GitHub Actions）と Dependabot が動いている
 - フロントの構成は決まった（Vite 8 + React + TS + TanStack Query + TanStack Router）
 - Gmail API の設定が済み、求人メールの形式を分析した（[設計書 7章](design.md#求人メールの分析2026-12-20実物を-gmail-api-で取得して確認)）
 - 分析で出た設計の判断（重複の扱い・件数だけのメール・サムネイル）も決めた（設計書の決定ログ）
