@@ -116,6 +116,7 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 
 | 列 | 型 | 説明 |
 |---|---|---|
+| key | string | プログラムが情報源を見分けるための値（例: `green`）。一意。表示名が変わっても変えない |
 | name | string | 表示名（例: Green） |
 | kind | string | 取得方法: `gmail` / `rss` |
 | category | string | `job` / `it` / `hobby` |
@@ -132,9 +133,9 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | kind | string | 1件の種類: `job`（求人。job_postings を持つ）/ `notice`（お知らせ。会社名なし）/ `article`（記事。フェーズ2） |
 | external_id | string | 重複除外用のキー（求人 ID・求人 URL・会社名と求人タイトルのハッシュ、RSS の guid など。作り方は7章）。`source_id` と組み合わせて一意。`notice` はメールの ID |
 | title | string | 見出し |
-| url | string | 元ページの URL |
+| url | string(2048) | 元ページの URL。クリック計測用の中継 URL は長いので 2048 文字まで |
 | summary | text | 概要（任意） |
-| thumbnail_url | string | サムネイルの URL（画像は保存しない） |
+| thumbnail_url | string(2048) | サムネイルの URL（画像は保存しない） |
 | published_at | datetime | 公開日時またはメールの受信日時。タイムラインの並び順に使う。同じ求人のメールがまた届いたら、新しい受信日時に更新する |
 
 ### job_postings（求人だけの情報）
@@ -143,9 +144,12 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 |---|---|---|
 | entry_id | references | 対応する entry |
 | company_name | string | 会社名（必須） |
-| その他 | - | 職種・年収・勤務地などは、メールから取れると分かってから足す |
+| その他 | - | 年収・勤務地など。メールから取れることは分かったので、パーサー（#7）で取り出すときに足す |
 
 - 求人の「ソース」は `entries.source_id` → `sources.name` で表す
+- 種類の列（`kind`・`category`）は文字列で持ち、Rails の enum（`validate: true`）で値を絞る
+- 一意制約: `sources.key`、`entries` の `[source_id, external_id]`、`job_postings.entry_id`。外部キーを付け、関連は `dependent: :destroy`
+- 「求人（`kind: job`）なら job_posting が必ずある」はモデルでは強制せず、取り込み処理で必ず一緒に作る
 
 ## 7. 取得処理
 
@@ -283,3 +287,4 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | ポート: MySQL 3308・Rails 3001・Vite 5174。Ruby は 4.0.7 の脆弱性（CVE-2026-132825）のため 4.0.10 にした || 2026-12-20 | CI（GitHub Actions）と Dependabot を作成。アクションはコミット SHA で固定し、Dependabot は cooldown 7日 → [ADR 0002](adr/0002-dependency-policy.md) |
 | 2026-12-20 | 開発は GitHub の issue → PR で進める。main は保護（PR 必須・CI 必須・管理者にも適用）。マージはユーザーが行う |
 | 2026-12-20 | issue と PR のテンプレートを Markdown で作る（Issue forms は使わない。issue の多くは `gh` で作るため）。PR のタイトルとコミットの件名は `<種類>: <何をしたか>` にそろえる |
+| 2026-12-20 | データモデルを確定（#2）: sources に `key` を追加、URL は 2048 文字、job_postings は会社名だけで始める、種類は文字列＋enum |
