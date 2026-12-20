@@ -13,7 +13,8 @@
 - フロントの構成は決まった（Vite 8 + React + TS + TanStack Query + TanStack Router）
 - Gmail API の設定が済み、求人メールの形式を分析した（[設計書 7章](design.md#求人メールの分析2026-12-20実物を-gmail-api-で取得して確認)）
 - 分析で出た設計の判断（重複の扱い・件数だけのメール・サムネイル）も決めた（設計書の決定ログ）
-- 次の作業: 1-4「土台を作る」
+- 土台（Rails API・Vite・MySQL）ができた。起動手順は CLAUDE.md の「環境」
+- 次の作業: 1-5「データモデルとダミーデータでタイムライン画面を作る」
 
 ## フェーズ
 
@@ -40,8 +41,8 @@
 | 1-1 | フロントの構成を決める | 完了 | 決定ログ 2026-12-20 |
 | 1-2 | Gmail API を設定する（接続方法は Gmail API・Personal モードに決定） | 完了 | ユーザーが [手順書](setup/gmail-api.md) に沿って設定する。クライアントの JSON はリポジトリの外の `~/.config/info_feed/` に置く |
 | 1-3 | API で求人メールの実物を取得して分析する | 完了 | リポジトリの外に置く使い捨ての Ruby スクリプトで、3サイト1通ずつ `~/info_feed_samples/` に保存する。分析結果（差出人・本文の構造・会社名と画像が取れるか）は設計書7章に書く。個人情報は Claude が伏せて fixture にする |
-| 1-4 | 土台を作る: `rails new backend --api`、`npm create vite frontend`、MySQL（Docker）、Vite proxy | 次 | ポートは他のアプリと重ならないように決める（CLAUDE.md）。gitleaks（秘密情報の自動チェック）は 2026-12-20 に先に導入済み。環境と起動手順を CLAUDE.md と README の「セットアップ」に書く |
-| 1-5 | sources / entries / job_postings を作り、ダミーデータでタイムライン画面を作る | 未着手 | メールの取得はあとで差し込む |
+| 1-4 | 土台を作る: `rails new backend --api`、`npm create vite frontend`、MySQL（Docker）、Vite proxy | 完了 | ポートは他のアプリと重ならないように決める（CLAUDE.md）。gitleaks（秘密情報の自動チェック）は 2026-12-20 に先に導入済み。環境と起動手順を CLAUDE.md と README の「セットアップ」に書く |
+| 1-5 | sources / entries / job_postings を作り、ダミーデータでタイムライン画面を作る | 次 | メールの取得はあとで差し込む |
 | 1-6 | Gmail からの取得とパーサーを実装する | 未着手 | パーサーは個人情報を伏せたサンプルメールを fixture にしてテストする |
 
 ### 区切り（push・ADR を提案するタイミングの目安）

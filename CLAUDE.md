@@ -8,11 +8,9 @@
 
 ## 構成
 
-`backend/` と `frontend/` はまだ作っていない（予定）。
-
 ```
 info_feed/
-├── README.md     アプリの概要（公開向け）
+├── README.md     アプリの概要とセットアップ（公開向け）
 ├── CLAUDE.md     構成と開発ルール（このファイル）
 ├── .gitignore    秘密情報・実物のメール・依存物を除外する
 ├── .githooks/
@@ -23,26 +21,54 @@ info_feed/
 │   ├── setup/     設定手順書（gmail-api.md: Google Cloud・Gmail API）
 │   ├── dependency-policy.md 依存・ツールの導入ポリシー
 │   └── adr/       ADR（実装が終わった決定の記録）。書式は template.md
-├── backend/      （予定）Rails API モード: 取得・解析・保存、JSON API、Basic 認証
-└── frontend/     （予定）Vite + React + TypeScript + TanStack Query + TanStack Router（CSR）
+├── backend/      Rails 8.1 API モード: 取得・解析・保存、JSON API、Basic 認証（予定）
+│   ├── compose.yaml   MySQL 8.4（Docker）
+│   ├── bin/dev        開発用の起動（ポート 3001）
+│   └── spec/          RSpec + FactoryBot
+└── frontend/     Vite 8 + React 19 + TypeScript 7 + TanStack Query + TanStack Router（CSR）
+    ├── .npmrc         min-release-age=7（7日ルール）
+    └── vite.config.ts ポート 5174、/api を Rails に転送
 ```
 
-- 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く
+- `rails new` で外した機能: Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・GitHub CI・jbuilder（理由は設計書の決定ログ）
+- 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く（取得用の使い捨てスクリプトも `~/info_feed_samples/tools/`）
 - Google の OAuth クライアントの JSON とトークンは、リポジトリの外の `~/.config/info_feed/` に置く（権限は 600）。中身を表示したり会話に出したりしない
 
 ## 環境
 
-確認日: 2026-12-20（バージョンを上げたらここも直す）。起動手順とポートは、土台を作ったらここに書く（読む人向けは README の「セットアップ」）
+確認日: 2026-12-20（バージョンを上げたらここも直す）
 
 | 対象 | バージョン | 入手元・管理 |
 |---|---|---|
-| Ruby / Bundler | 4.0.7 / 4.0.22 | rbenv（`frontend_study` と同じ） |
+| Ruby / Bundler | 4.0.10 / 4.0.22 | rbenv（`backend/.ruby-version`）。4.0.7 には深刻な脆弱性（CVE-2026-132825、Brakeman が検出）があるため 4.0.10 にした |
+| Rails | 8.1.4.1 | `backend/Gemfile.lock` |
 | Node.js / npm | v26.13.1 / 11.20.0 | nvm（`frontend_study` と同じ） |
+| Vite / React / TypeScript | 8.4.2 / 19.3.1 / 7.0.2 | `frontend/package-lock.json` |
+| MySQL | 8.4（Docker 公式イメージ `mysql:8.4`） | `backend/compose.yaml` |
+| Docker / Compose | 29.8.2 / v5.6.0 | `frontend_study` と同じ |
 | gitleaks | 8.30.1 | GitHub の公式リリース（チェックサム確認済み）→ `~/.local/bin/gitleaks`。2026-12-20 導入 |
 
-- Docker・MySQL は `~/projects/frontend_study/CLAUDE.md` の「環境」と同じものを使う想定
-- ポートは他のアプリ（sample_app: MySQL 3306、frontend_study: MySQL 3307・Rails 3000・Vite 5173）と重ならないように決める
 - リポジトリの外に入れたツールは、この表に版・入手元・導入日を書く
+
+### ポート
+
+| 対象 | info_feed | 他のアプリ |
+|---|---|---|
+| MySQL | 3308（`127.0.0.1` にだけ公開） | sample_app 3306 / frontend_study 3307 |
+| Rails | 3001（`bin/dev`） | frontend_study 3000 |
+| Vite | 5174（`strictPort`: 使用中ならエラー） | frontend_study 5173 |
+
+- `bin/rails server` をそのまま使うと 3000 番になる（`config/puma.rb` のポートより Rails の既定値が優先される）。開発では `bin/dev` を使う
+- DB の接続先は環境変数 `DB_HOST` / `DB_PORT` で上書きできる。DB 名は `info_feed_development` / `info_feed_test`
+
+### 起動手順（タブを2つ使う）
+
+1. `cd ~/projects/info_feed/backend` → `docker compose up -d --wait` → `bin/rails db:prepare` → `bin/dev`
+2. 別タブで `cd ~/projects/info_feed/frontend` → `npm run dev`
+3. Windows のブラウザで http://localhost:5174 を開く
+
+- 終了: 各タブで `Ctrl+C`、MySQL は `docker compose stop`（データは Docker volume `mysql_data` に残る）
+- 検査: `backend` で `bundle exec rspec`・`bin/rubocop`・`bin/brakeman`・`bin/bundler-audit`、`frontend` で `npm run lint`・`npm run build`・`npm audit`
 
 ## 開発ルール
 

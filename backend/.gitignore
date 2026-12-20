@@ -1,0 +1,27 @@
+# Rails の標準（rails new が生成する内容）に、このプロジェクトの除外を足したもの
+
+# Bundler の設定
+/.bundle
+
+# 環境変数のファイル
+/.env*
+
+# ログと一時ファイル
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# アップロードされたファイル（Active Storage は使わないが念のため）
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# credentials を開く鍵（絶対にコミットしない）
+/config/master.key
+/config/credentials/*.key

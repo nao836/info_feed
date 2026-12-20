@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+# 開発用の起動。他のアプリ（frontend_study: 3000）と重ならないよう、既定のポートを 3001 にする
+# （bin/rails server は config/puma.rb のポートではなく自分の既定値 3000 を使うため）
+ENV["PORT"] ||= "3001"
+exec "./bin/rails", "server", *ARGV

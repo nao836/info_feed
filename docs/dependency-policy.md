@@ -51,8 +51,8 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 
 | 種類 | やり方 |
 |---|---|
-| npm | プロジェクトの `.npmrc` に `min-release-age=7` を書く（日数で指定する npm の設定。手元の npm 11.20 にあることを確認済み） |
-| gem | 自動の仕組みは確かめていない。入れる前に rubygems.org で公開日を見る |
+| npm | `frontend/.npmrc` に `min-release-age=7` を書いた（2026-12-20。ロックファイルの全パッケージが公開から7日以上になることを確認済み） |
+| gem | 自動の仕組みは確かめていない。`bundle lock` のあと全 gem の公開日を調べ、7日未満のものは `backend/Gemfile` の末尾で一時的に上限を付ける（次に依存を更新するときに外す） |
 | 単体のツール | GitHub リリースの公開日を見る |
 
 - **例外**: 脆弱性を直すための版は、7日待たずに入れてよい（npm は `min-release-age-exclude` でそのパッケージだけ外す）
@@ -67,7 +67,7 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | `npm audit` | npm パッケージの既知の脆弱性 | 依存を足した・更新したとき |
 | Dependabot | 依存の更新・脆弱性の知らせ | GitHub に push したあと |
 
-- npm のインストールスクリプト（入れるときに自動で実行されるプログラム）の扱い: npm の最新のドキュメントでは、許可したパッケージのスクリプトしか動かない仕組みがある（`package.json` の `allowScripts`）。手元の npm 11.20 で同じように動くかは未確認。フロントの土台を作るときに確かめて、ここに書く
+- npm のインストールスクリプト（入れるときに自動で実行されるプログラム）の扱い: 2026-12-20 時点で、スクリプトを持つ依存は fsevents（macOS 専用。WSL には入らない）だけ。依存を足すときは、ロックファイルの `hasInstallScript` を確かめる。npm の最新版にある許可リストの仕組み（`package.json` の `allowScripts`）が手元の npm 11.20 で使えるかは未確認
 
 ## 6. 記録
 
@@ -81,4 +81,6 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | 日付 | 対象 | 例外にした項目 | 理由 |
 |---|---|---|---|
 | 2026-12-20 | base64 0.3.0・logger 1.7.0（間接） | 最終リリースが1年超 | Ruby 本体のチームが管理する標準ライブラリの gem。アーカイブされておらず、既知の脆弱性もない |
-| 2026-12-20 | mini_mime 1.1.5・os 1.1.4・declarative 0.0.20・uber 0.1.0・trailblazer-option 0.1.2（間接） | 最終リリースが1年超 | googleauth・google-apis-core（Google 公式）が使う小さなライブラリ。アーカイブされておらず、bundler-audit で既知の脆弱性なし（2026-12-20） |
+| 2026-12-20 | mini_mime 1.1.5・os 1.1.4・declarative 0.0.20・uber 0.1.0・trailblazer-option 0.1.2（間接） | 最終リリースが1年超 | googleauth・google-apis-core（Google 公式）が使う小さなライブラリ。アーカイブされておらず、bundler-audit で既知の脆弱性なし（2026-12-20） || 2026-12-20 | factory_bot_rails 6.5.1・mysql2 0.5.7・bundler-audit 0.9.3・rubocop-rails-omakase 1.1.0・solid_cache 1.0.10（直接） | 最終リリースが1年超 | Rails の標準や定番（thoughtbot・rubysec・Rails チーム）。リポジトリはどれも 2026 年に更新があり、アーカイブされていない。bundler-audit で既知の脆弱性なし |
+| 2026-12-20 | crass 1.0.10（間接） | 公開から7日未満（6日） | 脆弱性（GHSA-r354-rvfx-wqvc: CSS サニタイザーのすり抜け）の修正版。古い版に固定すると脆弱性が残るため、4章の例外として最新を使う |
+| 2026-12-20 | backend の間接の依存 18個・frontend の間接の依存 21個 | 最終リリースが1年超 | すべてアーカイブされておらず、既知の脆弱性なし（bundler-audit・npm audit）。frontend の 195個はすべて公開から7日以上で、非推奨のものはない |

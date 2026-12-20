@@ -2,7 +2,7 @@
 
 求人・IT・趣味の情報を1か所に集め、ニュースのタイムラインのように新しい順に並べて読むための、自分専用の情報収集アプリです。
 
-> 開発中です。現在は設計が終わった段階で、フェーズ1（求人の収集）の実装に取りかかるところです。
+> 開発中です。フェーズ1（求人の収集）の土台ができ、画面と取得処理を実装しているところです。
 
 ## できること（予定）
 
@@ -23,8 +23,9 @@
 
 | 層 | 技術 |
 |---|---|
-| バックエンド | Ruby on Rails（API モード）、MySQL、Solid Queue（定期実行） |
-| フロントエンド | Vite + React + TypeScript、TanStack Query、TanStack Router |
+| バックエンド | Ruby 4.0、Ruby on Rails 8.1（API モード）、MySQL 8.4、Solid Queue（定期実行） |
+| フロントエンド | Vite 8、React 19、TypeScript 7、TanStack Query、TanStack Router |
+| 検査 | RSpec、RuboCop、Brakeman、bundler-audit、oxlint、npm audit、gitleaks（コミット前に秘密情報を検査） |
 | テスト | RSpec + FactoryBot |
 
 ## 方針
@@ -34,6 +35,28 @@
 - 外部サイトへのアクセスは最小限にする（1件につき1回まで）
 - 利用者は本人だけ。公開する場合も Basic 認証をかける
 - リポジトリに認証情報や実際のメールの中身は入れない。テストには個人情報を伏せたサンプルを使う
+
+## セットアップ
+
+必要なもの: Ruby 4.0.10（rbenv）、Node.js 26（nvm）、Docker、[gitleaks](https://github.com/gitleaks/gitleaks)
+
+```bash
+git config core.hooksPath .githooks   # コミット前に gitleaks で秘密情報を調べる
+
+# バックエンド（http://localhost:3001）
+cd backend
+bundle install
+docker compose up -d --wait           # MySQL 8.4（ポート 3308）
+bin/rails db:prepare
+bin/dev
+
+# フロントエンド（http://localhost:5174）。別のターミナルで
+cd frontend
+npm ci
+npm run dev
+```
+
+- Gmail から求人メールを読むには、Google Cloud の設定が必要（[手順書](docs/setup/gmail-api.md)）
 
 ## ドキュメント
 
