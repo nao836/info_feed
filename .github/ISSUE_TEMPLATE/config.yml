@@ -1,0 +1,2 @@
+# 空の issue を選択肢に出さない（書き込み権限のある人には「Maintainers only」として表示される）
+blank_issues_enabled: false
