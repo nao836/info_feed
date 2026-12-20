@@ -50,7 +50,7 @@
 
 | 段階 | issue | 区切り（ADR の候補） |
 |---|---|---|
-| 進め方を決める | [#1](https://github.com/nao836/info_feed/issues/1) | - |
+| 進め方を決める | [#1](https://github.com/nao836/info_feed/issues/1) 進め方 → [#12](https://github.com/nao836/info_feed/issues/12) テンプレート | - |
 | ダミーデータで画面が動く | [#2](https://github.com/nao836/info_feed/issues/2) データモデル → [#3](https://github.com/nao836/info_feed/issues/3) seed → [#4](https://github.com/nao836/info_feed/issues/4) API → [#5](https://github.com/nao836/info_feed/issues/5) 画面 | データモデル（sources / entries / job_postings） |
 | メールが入る | [#6](https://github.com/nao836/info_feed/issues/6) Gmail API → [#7](https://github.com/nao836/info_feed/issues/7) パーサー → [#8](https://github.com/nao836/info_feed/issues/8) 定期取り込み | [#10](https://github.com/nao836/info_feed/issues/10) Gmail API（Personal モード） |
 | 本人だけが見られる | [#9](https://github.com/nao836/info_feed/issues/9) Basic 認証 | - |

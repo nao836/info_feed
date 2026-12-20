@@ -17,7 +17,9 @@ info_feed/
 │   └── pre-commit gitleaks でステージした差分の秘密情報を調べる
 ├── .github/
 │   ├── workflows/ci.yml  CI: Brakeman・bundler-audit・RuboCop・RSpec・oxlint・build・npm audit・gitleaks
-│   └── dependabot.yml    依存の更新の知らせ（cooldown 7日）
+│   ├── dependabot.yml    依存の更新の知らせ（cooldown 7日）
+│   ├── ISSUE_TEMPLATE/   issue のテンプレート（機能・改善 / 不具合 / 設定・依存・文書）
+│   └── pull_request_template.md  PR の本文のテンプレート
 ├── docs/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
@@ -110,8 +112,10 @@ issue を作る（目的・やること・完了条件）
 ```
 
 - **新しい作業は、先に issue にする**。issue にない作業を思いついたら、issue の案を示して了承を得てから作る
+- issue と PR は `.github/` のテンプレートの見出しで書く。`gh` で作るときも同じ見出しにする
 - ブランチ名: `<種類>/<issue番号>-<英語の短い説明>`。種類は `feature`（機能）・`fix`（不具合）・`docs`（文書）・`chore`（設定・依存の更新）。例: `feature/4-timeline-api`
-- PR は1つの issue につき1つ。タイトルは issue に合わせ、本文に「何をしたか / 確認したこと / 注意点」と `Closes #番号` を書く
+- PR は1つの issue につき1つ。本文に「何をしたか / 確認したこと / 注意点」と `Closes #番号` を書く
+- PR のタイトルは `<種類>: <何をしたか>`。種類は `feat`（機能）・`fix`（不具合）・`docs`（文書）・`refactor`（整理）・`test`（テスト）・`chore`（設定・依存）。Squash and merge では PR のタイトルが main のコミットの件名になるため、コミットと同じ形にそろえる
 - ユーザーが「#番号を進めて」と言ったら、ブランチの push と PR の作成までは Claude が行ってよい。**マージはユーザーが行う**（Claude はマージしない）
 - CI が落ちたら、同じブランチで直して push し直す
 - マージされたら、手元の main を更新（`git switch main && git pull`）して、作業ブランチを消す
