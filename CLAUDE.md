@@ -18,12 +18,13 @@ info_feed/
 ├── docs/
 │   ├── design.md  設計書（要件・データモデル・決定ログ）
 │   ├── roadmap.md ロードマップ（今の状態・作業の順番・展望）
-│   └── adr/       ADR（実装が終わった決定の記録）。書式は template.md（書式は検討中）
+│   └── adr/       ADR（実装が終わった決定の記録）。書式は template.md
 ├── backend/      （予定）Rails API モード: 取得・解析・保存、JSON API、Basic 認証
 └── frontend/     （予定）Vite + React + TypeScript + TanStack Query + TanStack Router（CSR）
 ```
 
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く
+- 環境（バージョン・ポート）と起動手順は、土台を作ったら書く。Claude 向けはこのファイルの「環境」、読む人向けは README の「セットアップ」
 
 - 環境（Ruby / Node / Docker / MySQL）は `~/projects/frontend_study/CLAUDE.md` の「環境」と同じものを使う想定。使ったバージョンは、構築したらこの CLAUDE.md に書く
 - ポートは他のアプリ（sample_app: MySQL 3306、frontend_study: MySQL 3307・Rails 3000・Vite 5173）と重ならないように決める
@@ -33,6 +34,7 @@ info_feed/
 - 設計を変えたら `docs/design.md` を直し、末尾の「決定ログ」に1行足す
 - 作業を始めたとき・終えたときは `docs/roadmap.md` の状態を書き換える
 - ADR（Architecture Decision Record: 決定の背景・内容・影響を1件1ファイルで残す記録）は、区切りのよいタイミングで Claude が作成を提案し、了承を得てから `docs/adr/NNNN-タイトル.md` に書く。対象は決定ログのうち実装が終わったもの。書いたら決定ログの行に ADR へのリンクを付ける
+  - 書式は MADR 4.0 を日本語にして簡略化したもの（`docs/adr/template.md`）。本文は日本語、ファイル名は英語（例: `0001-frontend-stack.md`）
 - 新しい情報源を足すときは、先に利用規約と robots.txt を確認して `docs/design.md` の4章に書く。スクレイピングを禁止しているサイト（Findy など）のページには自動でアクセスしない
 - 外部サイトへのアクセスは少なく保つ（1件につき1回まで）。画像は保存せず URL を参照する
 - Gmail の権限は読み取り専用に絞る。認証情報・パスワードは Rails credentials か環境変数に置き、Git に入れない
