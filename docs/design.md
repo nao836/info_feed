@@ -200,7 +200,7 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 4 | DB のポート番号、Docker の構成 | 着手時に決める |
 | 5 | フェーズ3の趣味のジャンルとサイト | ユーザー（後で） |
 | 6 | AWS の構成 | 後で |
-| 7 | Git リポジトリを作るか、GitHub に公開するか | ユーザー |
+| 7 | ~~Git リポジトリを作るか、GitHub に公開するか~~ → 2026-12-20 決定（公開リポジトリ）。GitHub のリモート作成はまだ | ユーザー |
 
 ## 12. 決定ログ
 
@@ -213,3 +213,4 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | 求人（フェーズ1）を先に完成させ、IT・趣味は後から拡張する |
 | 2026-12-20 | CSR で構成する。サムネイルは「埋め込み画像 → og:image → アイコン」の順で決め、URL を参照するだけにする |
 | 2026-12-20 | フロントは Vite 8 + React + TypeScript + TanStack Query + TanStack Router で確定。React Compiler は使わない（Next.js・React Router v7・Inertia Rails と比較して決定） |
+| 2026-12-20 | Git で管理し、ポートフォリオ用に GitHub の公開リポジトリにする。秘密情報と実際のメールはコミットしない |
