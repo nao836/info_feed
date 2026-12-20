@@ -85,7 +85,8 @@ jobs:
         with:
           working-directory: backend
           bundler-cache: true
-      - run: bin/rails db:prepare
+      # db:prepare は DB を新しく作ると seed も流すので、テスト用 DB は seed なしで作る
+      - run: bin/rails db:test:prepare
       - run: bundle exec rspec
 
   frontend:
