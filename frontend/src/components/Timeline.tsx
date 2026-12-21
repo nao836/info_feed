@@ -28,7 +28,10 @@ export function Timeline({ filter }: Props) {
             className={styles.tab}
             to="/"
             search={(prev) => ({ ...prev, category: tab.category })}
-            aria-current={filter.category === tab.category ? 'page' : undefined}
+            // Link は「今いるページ」と判断したタブに aria-current="page" を付ける。
+            // 既定では category: undefined（すべて）がどの絞り込みにも当てはまってしまうので、
+            // explicitUndefined で「category が URL にないときだけ」に絞る
+            activeOptions={{ explicitUndefined: true }}
           >
             {tab.label}
           </Link>
