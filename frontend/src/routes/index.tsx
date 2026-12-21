@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { isCategory, type EntriesFilter } from '../api/entries'
-import { Timeline } from '../components/Timeline'
+import { Timeline } from '../features/timeline/Timeline'
 
 export const Route = createFileRoute('/')({
   // URL のクエリ（?category=job&source=paiza）を検証する。知らない値は「指定なし」として捨てる

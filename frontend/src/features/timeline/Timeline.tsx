@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { entriesQueryOptions, type Category, type EntriesFilter } from '../api/entries'
+import { entriesQueryOptions, type Category, type EntriesFilter } from '../../api/entries'
 import { EntryCard } from './EntryCard'
 import { LoadMore } from './LoadMore'
 import styles from './Timeline.module.css'

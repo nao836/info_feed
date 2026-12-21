@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import type { Entry } from '../api/entries'
-import { formatDateTime, formatElapsed } from '../lib/time'
+import type { Entry } from '../../api/entries'
+import { formatDateTime, formatElapsed } from '../../lib/time'
 import styles from './EntryCard.module.css'
 import { Thumbnail } from './Thumbnail'
 

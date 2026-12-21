@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Entry } from '../api/entries'
+import type { Entry } from '../../api/entries'
 import styles from './Thumbnail.module.css'
 
 type Props = { entry: Entry }
