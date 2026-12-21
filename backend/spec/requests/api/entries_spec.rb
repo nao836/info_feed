@@ -111,21 +111,28 @@ RSpec.describe "GET /api/entries", type: :request do
       get_entries(category: "news")
       expect(response).to have_http_status(:bad_request)
       expect(response.media_type).to eq "application/problem+json"
-      expect(json).to include("status" => 400, "parameter" => "category")
+      expect(json.keys).to match_array %w[type title status detail parameter]
+      expect(json).to include("type" => "/problems/invalid-parameter", "status" => 400, "parameter" => "category")
       expect(json["detail"]).to include("job / it / hobby")
     end
 
     it "source が存在しない" do
       get_entries(source: "unknown")
       expect(response).to have_http_status(:bad_request)
-      expect(json["parameter"]).to eq "source"
+      expect(json).to include("type" => "/problems/invalid-parameter", "parameter" => "source")
+    end
+
+    it "長い source は、detail に切り詰めて入れる" do
+      get_entries(source: "a" * 200)
+      expect(response).to have_http_status(:bad_request)
+      expect(json["detail"].length).to be < 100
     end
 
     it "cursor が壊れている" do
       [ "abc", "!!!", Base64.urlsafe_encode64("[1]"), Base64.urlsafe_encode64('{"p":"x","i":1}') ].each do |cursor|
         get_entries(cursor:)
         expect(response).to have_http_status(:bad_request), "cursor=#{cursor}"
-        expect(json["parameter"]).to eq "cursor"
+        expect(json).to include("type" => "/problems/invalid-parameter", "parameter" => "cursor")
       end
     end
   end
