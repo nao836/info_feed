@@ -42,7 +42,8 @@ class Timeline
 
   def find_source
     Source.find_by(key: @source_key) or
-      raise InvalidParameter.new("source", "source「#{@source_key}」は見つかりません")
+      # 入力値をそのまま返すので、長い値は切り詰める
+      raise InvalidParameter.new("source", "source「#{@source_key.truncate(50)}」は見つかりません")
   end
 
   def decode_cursor
