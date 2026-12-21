@@ -32,8 +32,21 @@ info_feed/
 │   └── spec/          RSpec + FactoryBot
 └── frontend/     Vite 8 + React 19 + TypeScript 7 + TanStack Query + TanStack Router（CSR）
     ├── .npmrc         min-release-age=7（7日ルール）
-    └── vite.config.ts ポート 5174、/api を Rails に転送
+    ├── vite.config.ts ポート 5174、/api を Rails に転送
+    └── src/
+        ├── routes/          入口（URL とクエリの検証、機能の画面を呼ぶだけ）。全体の枠は __root.tsx
+        ├── features/<機能>/ 1つの機能でしか使わない部品と CSS（例: timeline）
+        ├── components/      2つ以上の機能で使う見た目の部品（今はない）
+        ├── api/             Rails の API の型と取得（リソース単位: entries.ts）
+        └── lib/             React に関係しない共通の処理
 ```
+
+- frontend の置き場のルール（理由は ADR 0003）
+  - 1つの機能でしか使わないものは `features/<機能>/` に置く。迷ったらここに置く
+  - 2つ目の機能で使い始めたら、そのときに `components/`（見た目）か `lib/`（処理）へ移す。先回りして移さない
+  - 読み込みの向きは `api・lib → components → features → routes` の一方向。機能どうしは読み込まない
+  - CSS は同じ名前の `.module.css` を部品の隣に置く。バレルファイル（まとめて書き出し直すだけの index.ts）と、部品ごとのフォルダは作らない
+  - `routes/` の中のルートでないファイルは、名前を `-` で始める（例: `-root.module.css`）
 
 - `rails new` で外した機能: Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・jbuilder（理由は設計書の決定ログ）。CI は `rails new` のものではなく、リポジトリ直下の `.github/` に自分で作った
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く（取得用の使い捨てスクリプトも `~/info_feed_samples/tools/`）

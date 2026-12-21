@@ -1,0 +1,10 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header h1 {
+  margin: 16px 0 12px;
+  font-size: 22px;
+}

@@ -1,0 +1,16 @@
+.loadMore {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 16px 0 32px;
+  color: var(--text-sub);
+}
+
+.loadMore button {
+  padding: 8px 20px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  cursor: pointer;
+}
