@@ -24,12 +24,23 @@ export function Timeline({ filter }: Props) {
     isFetching,
     isFetchingNextPage,
     isFetchNextPageError,
+    isRefetchError,
     fetchNextPage,
   } = useInfiniteQuery(entriesQueryOptions(filter))
   const entries = data?.pages.flatMap((page) => page.entries) ?? []
 
   return (
     <>
+      {/* 裏の読み直し（タブに戻ったときなど）の失敗。どこまでスクロールしていても見えるよう、画面の上に貼りつける。
+          次の読み直しが成功すると消える */}
+      {isRefetchError && (
+        <div className={styles.staleBanner} role="status">
+          <span>最新の情報を読み込めませんでした。表示は前回の内容です</span>
+          <button type="button" onClick={() => refetch()} disabled={isFetching}>
+            {isFetching ? '読み込み中…' : 'もう一度読み込む'}
+          </button>
+        </div>
+      )}
       <nav className={styles.tabs} aria-label="カテゴリ">
         {TABS.map((tab) => (
           <Link
@@ -58,7 +69,8 @@ export function Timeline({ filter }: Props) {
 
       {status === 'pending' && <p className={styles.message}>読み込み中…</p>}
 
-      {/* 続きの読み込みの失敗は、一覧の下（LoadMore）に出す */}
+      {/* 1件も読めなかったときだけ、一覧の代わりに出す。続きの読み込みの失敗は一覧の下（LoadMore）、
+          裏の読み直しの失敗は上の帯に出す */}
       {status === 'error' && entries.length === 0 && (
         <div className={styles.message} role="alert">
           <p>{error.message}</p>

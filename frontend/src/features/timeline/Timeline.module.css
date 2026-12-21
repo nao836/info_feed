@@ -1,3 +1,20 @@
+.staleBanner {
+  position: sticky; /* スクロールしても画面の上に残す */
+  top: 0;
+  z-index: 2; /* カードの中で上に出しているリンク（z-index: 1）より上 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
 .tabs {
   display: flex;
   gap: 8px;
