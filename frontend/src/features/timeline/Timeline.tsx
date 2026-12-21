@@ -25,19 +25,25 @@ export function Timeline({ filter }: Props) {
     isFetchingNextPage,
     isFetchNextPageError,
     isRefetchError,
+    isLoadingError,
     fetchNextPage,
   } = useInfiniteQuery(entriesQueryOptions(filter))
   const entries = data?.pages.flatMap((page) => page.entries) ?? []
+  // 失敗の種類の印（isRefetchError・isFetchNextPageError）は、失敗した通信ではなく、最後に始めた通信の
+  // 種類で決まる。データがあると、新しい通信を始めても「エラー」の状態が残るので、通信中に見ると印が
+  // 入れ替わる（TanStack Query のソースで確認）。そのため、失敗の表示は通信が終わってから出す
+  const staleFailed = isRefetchError && !isFetching
+  const nextPageFailed = isFetchNextPageError && !isFetching
 
   return (
     <>
       {/* 裏の読み直し（タブに戻ったときなど）の失敗。どこまでスクロールしていても見えるよう、画面の上に貼りつける。
           次の読み直しが成功すると消える */}
-      {isRefetchError && (
+      {staleFailed && (
         <div className={styles.staleBanner} role="status">
           <span>最新の情報を読み込めませんでした。表示は前回の内容です</span>
-          <button type="button" onClick={() => refetch()} disabled={isFetching}>
-            {isFetching ? '読み込み中…' : 'もう一度読み込む'}
+          <button type="button" onClick={() => refetch()}>
+            もう一度読み込む
           </button>
         </div>
       )}
@@ -71,7 +77,7 @@ export function Timeline({ filter }: Props) {
 
       {/* 1件も読めなかったときだけ、一覧の代わりに出す。続きの読み込みの失敗は一覧の下（LoadMore）、
           裏の読み直しの失敗は上の帯に出す */}
-      {status === 'error' && entries.length === 0 && (
+      {isLoadingError && (
         <div className={styles.message} role="alert">
           <p>{error.message}</p>
           <button type="button" onClick={() => refetch()}>
@@ -80,7 +86,7 @@ export function Timeline({ filter }: Props) {
         </div>
       )}
 
-      {status === 'success' && entries.length === 0 && (
+      {data && entries.length === 0 && (
         <p className={styles.message}>表示するものがありません</p>
       )}
 
@@ -97,7 +103,8 @@ export function Timeline({ filter }: Props) {
             hasNextPage={hasNextPage}
             isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
-            isFetchNextPageError={isFetchNextPageError}
+            nextPageFailed={nextPageFailed}
+            staleFailed={staleFailed}
             fetchNextPage={fetchNextPage}
           />
         </>
