@@ -1,6 +1,7 @@
 .loadMore {
   display: grid;
   place-items: center;
+  gap: 8px;
   padding: 16px 0 32px;
   color: var(--text-sub);
 }

@@ -15,8 +15,17 @@ const TABS: { label: string; category?: Category }[] = [
 type Props = { filter: EntriesFilter }
 
 export function Timeline({ filter }: Props) {
-  const { data, status, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useInfiniteQuery(entriesQueryOptions(filter))
+  const {
+    data,
+    status,
+    error,
+    refetch,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  } = useInfiniteQuery(entriesQueryOptions(filter))
   const entries = data?.pages.flatMap((page) => page.entries) ?? []
 
   return (
@@ -49,7 +58,8 @@ export function Timeline({ filter }: Props) {
 
       {status === 'pending' && <p className={styles.message}>読み込み中…</p>}
 
-      {status === 'error' && (
+      {/* 続きの読み込みの失敗は、一覧の下（LoadMore）に出す */}
+      {status === 'error' && entries.length === 0 && (
         <div className={styles.message} role="alert">
           <p>{error.message}</p>
           <button type="button" onClick={() => refetch()}>
@@ -73,7 +83,9 @@ export function Timeline({ filter }: Props) {
           </ul>
           <LoadMore
             hasNextPage={hasNextPage}
+            isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
+            isFetchNextPageError={isFetchNextPageError}
             fetchNextPage={fetchNextPage}
           />
         </>

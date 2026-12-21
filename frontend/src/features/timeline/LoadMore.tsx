@@ -3,17 +3,29 @@ import styles from './LoadMore.module.css'
 
 type Props = {
   hasNextPage: boolean
+  isFetching: boolean
   isFetchingNextPage: boolean
+  isFetchNextPageError: boolean
   fetchNextPage: () => void
 }
 
 // 一覧の最後が画面に入ったら続きを読む（無限スクロール）。キーボードでも読めるようにボタンも置く
-export function LoadMore({ hasNextPage, isFetchingNextPage, fetchNextPage }: Props) {
+export function LoadMore({
+  hasNextPage,
+  isFetching,
+  isFetchingNextPage,
+  isFetchNextPageError,
+  fetchNextPage,
+}: Props) {
   const ref = useRef<HTMLDivElement>(null)
+  // 自動で読むのは、通信中でなく、前回の続きの読み込みが失敗していないときだけ。
+  // 通信中に読むと裏の読み直しを取り消してしまう（TanStack Query の推奨）。
+  // 失敗のあとに自動で読むと、失敗 → 読み直しを繰り返すので、ボタンで読み直してもらう
+  const canAutoFetch = hasNextPage && !isFetching && !isFetchNextPageError
 
   useEffect(() => {
     const element = ref.current
-    if (!element || !hasNextPage || isFetchingNextPage) return
+    if (!element || !canAutoFetch) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -23,13 +35,14 @@ export function LoadMore({ hasNextPage, isFetchingNextPage, fetchNextPage }: Pro
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+  }, [canAutoFetch, fetchNextPage])
 
   return (
     <div ref={ref} className={styles.loadMore}>
+      {isFetchNextPageError && <p role="alert">続きを読み込めませんでした</p>}
       {hasNextPage ? (
-        <button type="button" onClick={fetchNextPage} disabled={isFetchingNextPage}>
-          {isFetchingNextPage ? '読み込み中…' : 'もっと読む'}
+        <button type="button" onClick={fetchNextPage} disabled={isFetching}>
+          {isFetchingNextPage ? '読み込み中…' : isFetchNextPageError ? 'もう一度読む' : 'もっと読む'}
         </button>
       ) : (
         <p>ここまでです</p>

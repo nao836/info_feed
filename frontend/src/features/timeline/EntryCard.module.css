@@ -51,7 +51,8 @@
   color: var(--text-sub);
 }
 
-.source {
-  position: relative; /* カード全体のリンクより上に出す */
+.source,
+.meta time {
+  position: relative; /* カード全体のリンクより上に出す（ソース名を押せる・経過時間の title が出る） */
   z-index: 1;
 }
