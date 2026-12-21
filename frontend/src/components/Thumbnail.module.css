@@ -1,0 +1,21 @@
+.image,
+.initial {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.image {
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--text-sub);
+}
