@@ -52,8 +52,12 @@ info_feed/
 | MySQL | 8.4（Docker 公式イメージ `mysql:8.4`） | `backend/compose.yaml` |
 | Docker / Compose | 29.8.2 / v5.6.0 | `frontend_study` と同じ |
 | gitleaks | 8.30.1 | GitHub の公式リリース（チェックサム確認済み）→ `~/.local/bin/gitleaks`。2026-12-20 導入 |
+| Playwright（デバッグ用） | 1.66.0 | npm レジストリ → `~/tools/playwright-debug/`（`.npmrc` で min-release-age=7）。2026-12-21 導入 |
+| Chromium（画面なしで動く版） | Playwright 1.66.0 に合う版 | Playwright の公式の配布元（cdn.playwright.dev）→ `~/.cache/ms-playwright/`。2026-12-21 導入 |
+| Chromium が使うライブラリ・日本語フォント | libnss3・libnspr4・libasound2t64・fonts-noto-cjk | Ubuntu の公式リポジトリ（apt）。2026-12-21 導入 |
 
 - リポジトリの外に入れたツールは、この表に版・入手元・導入日を書く
+- Playwright は画面のデバッグ用。Claude が Rails と Vite を起動したうえで、ブラウザを操作して動きを確かめたり、スクリーンショットを撮ったりする。確認のスクリプトはリポジトリに入れない（E2E テストを CI で動かすことは、必要になったら issue にする）
 
 ### ポート
 
