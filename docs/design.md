@@ -96,6 +96,7 @@ RSS  ──(HTTP 取得, 定期処理)───┼→ Rails: 解析・重複除�
 | 画面の描画 | CSR（クライアントサイドレンダリング: 画面をブラウザ側の JS で組み立てる） | ユーザーが決定 |
 | フロント | Vite（8 系）+ React + TypeScript（決定） | Next.js を CSR だけで使う設定（`output: 'export'`）では SSR・Server Actions・画像最適化・リダイレクトなどが使えず、利点が薄い（Context7 で確認）。`frontend_study` と同じ構成で経験を活かせる |
 | ルーティング | TanStack Router（決定） | 絞り込み（カテゴリ・ソース）を `validateSearch` で型付きの URL クエリとして持てる。ローダーから TanStack Query を呼べる。React Router v7 の SPA モード・Inertia Rails と比べて選んだ（2026-12-20、Context7 で確認） |
+| フロントのファイル構成 | 入口（routes）・機能（features）・共通（components・api・lib）に分ける（決定） | 画面の本体と部品が混ざらないようにする。共通にするのは2つ以上の機能で使ったときだけ（[ADR 0003](adr/0003-frontend-file-structure.md)） |
 | React Compiler | 使わない（決定） | `useMemo` などを自分で書いて学ぶため。必要になったら後から入れる |
 | データ取得（フロント） | TanStack Query（決定） | `frontend_study` で学習中 |
 | バックエンド | Rails API モード | ユーザーの本業 |
@@ -310,3 +311,4 @@ sources 1 ── * entries 1 ── 0..1 job_postings
 | 2026-12-20 | データモデルを確定（#2）: sources に `key` を追加、URL は 2048 文字、job_postings は会社名だけで始める、種類は文字列＋enum |
 | 2026-12-20 | タイムラインは無限スクロール。API はカーソル方式で 20 件ずつ、間違った指定は 400（RFC 9457）、知らないパラメーターは無視（#4） |
 | 2026-12-21 | タイムライン画面: ソースの絞り込みはカードのソース名から、経過時間は 30 日より前は日付、CSS は CSS Modules（#5） |
+| 2026-12-21 | frontend のファイルを入口（routes）・機能（features）・共通（components・api・lib）に分ける。API の層は Rails のリソースに合わせて `src/api/` に置く（#5、[ADR 0003](adr/0003-frontend-file-structure.md)） |
