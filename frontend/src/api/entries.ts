@@ -1,4 +1,5 @@
 import { infiniteQueryOptions } from '@tanstack/react-query'
+import { apiGet } from './client'
 
 // Rails の GET /api/entries の型（docs/design.md 9章）
 export const CATEGORIES = ['job', 'it', 'hobby'] as const
@@ -33,7 +34,8 @@ export function isCategory(value: unknown): value is Category {
   return CATEGORIES.includes(value as Category)
 }
 
-async function fetchEntries(
+// 失敗したら ApiError（client.ts）を投げる
+function fetchEntries(
   filter: EntriesFilter,
   cursor: string | null,
   signal: AbortSignal,
@@ -42,14 +44,7 @@ async function fetchEntries(
   if (filter.category) params.set('category', filter.category)
   if (filter.source) params.set('source', filter.source)
   if (cursor) params.set('cursor', cursor)
-
-  const response = await fetch(`/api/entries?${params}`, { signal })
-  if (!response.ok) {
-    // 400 は RFC 9457（Problem Details）の形。detail に理由が入っている
-    const problem = await response.json().catch(() => null)
-    throw new Error(problem?.detail ?? `読み込みに失敗しました（${response.status}）`)
-  }
-  return response.json()
+  return apiGet<EntriesPage>(`/api/entries?${params}`, signal)
 }
 
 // 絞り込みごとに別のキャッシュにする。next_cursor を次のページの cursor に渡す

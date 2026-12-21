@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
+import { ApiError, PROBLEM_TYPES } from '../../api/client'
 import { entriesQueryOptions, type Category, type EntriesFilter } from '../../api/entries'
 import { EntryCard } from './EntryCard'
 import { LoadMore } from './LoadMore'
@@ -79,10 +80,7 @@ export function Timeline({ filter }: Props) {
           裏の読み直しの失敗は上の帯に出す */}
       {isLoadingError && (
         <div className={styles.message} role="alert">
-          <p>{error.message}</p>
-          <button type="button" onClick={() => refetch()}>
-            もう一度読み込む
-          </button>
+          <LoadErrorMessage error={error} filter={filter} onRetry={() => refetch()} />
         </div>
       )}
 
@@ -109,6 +107,34 @@ export function Timeline({ filter }: Props) {
           />
         </>
       )}
+    </>
+  )
+}
+
+type LoadErrorMessageProps = { error: Error; filter: EntriesFilter; onRetry: () => void }
+
+// 最初の読み込みの失敗の文言。エラーには「何が起きたか」だけが入っているので、ここで文言を決める
+function LoadErrorMessage({ error, filter, onRetry }: LoadErrorMessageProps) {
+  if (error instanceof ApiError && error.type === PROBLEM_TYPES.invalidParameter) {
+    if (error.parameter === 'source') {
+      return (
+        <>
+          <p>ソース「{filter.source}」は見つかりません</p>
+          <Link to="/" search={(prev) => ({ ...prev, source: undefined })}>
+            ソースの絞り込みを解除する
+          </Link>
+        </>
+      )
+    }
+    // 指定の誤りはやり直しても変わらないので、読み直しのボタンは出さない。説明はサーバーの detail を使う
+    return <p>{error.detail ?? '指定が正しくありません'}</p>
+  }
+  return (
+    <>
+      <p>読み込めませんでした。時間をおいて、もう一度読み込んでください</p>
+      <button type="button" onClick={onRetry}>
+        もう一度読み込む
+      </button>
     </>
   )
 }
