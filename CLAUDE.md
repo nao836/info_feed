@@ -65,8 +65,12 @@ info_feed/
 | MySQL | 8.4（Docker 公式イメージ `mysql:8.4`） | `backend/compose.yaml` |
 | Docker / Compose | 29.8.2 / v5.6.0 | `frontend_study` と同じ |
 | gitleaks | 8.30.1 | GitHub の公式リリース（チェックサム確認済み）→ `~/.local/bin/gitleaks`。2026-12-20 導入 |
+| Playwright（デバッグ用） | 1.66.0 | npm レジストリ → `~/tools/playwright-debug/`（`.npmrc` で min-release-age=7）。2026-12-21 導入 |
+| Chromium（画面なしで動く版） | Playwright 1.66.0 に合う版 | Playwright の公式の配布元（cdn.playwright.dev）→ `~/.cache/ms-playwright/`。2026-12-21 導入 |
+| Chromium が使うライブラリ・日本語フォント | libnss3・libnspr4・libasound2t64・fonts-noto-cjk | Ubuntu の公式リポジトリ（apt）。2026-12-21 導入 |
 
 - リポジトリの外に入れたツールは、この表に版・入手元・導入日を書く
+- Playwright は画面のデバッグ用。Claude が Rails と Vite を起動したうえで、ブラウザを操作して動きを確かめたり、スクリーンショットを撮ったりする。確認のスクリプトはリポジトリに入れない（E2E テストを CI で動かすことは、必要になったら issue にする）
 
 ### ポート
 
@@ -127,7 +131,7 @@ issue を作る（目的・やること・完了条件）
 - **新しい作業は、先に issue にする**。issue にない作業を思いついたら、issue の案を示して了承を得てから作る
 - issue と PR は `.github/` のテンプレートの見出しで書く。`gh` で作るときも同じ見出しにする
 - ブランチ名: `<種類>/<issue番号>-<英語の短い説明>`。種類は `feature`（機能）・`fix`（不具合）・`docs`（文書）・`chore`（設定・依存の更新）。例: `feature/4-timeline-api`
-- PR は1つの issue につき1つ。本文に「何をしたか / 確認したこと / 注意点」と `Closes #番号` を書く
+- PR は1つの issue につき1つ。本文の先頭に `Closes #番号`（マージすると issue が自動で閉じる）、続けて「概要 / 確認したこと / 注意点 / 備考」を書く。注意点はマージの前に知っておくべきこと、備考は読まなくても判断できる補足
 - PR のタイトルは `<種類>: <何をしたか>`。種類は `feat`（機能）・`fix`（不具合）・`docs`（文書）・`refactor`（整理）・`test`（テスト）・`chore`（設定・依存）。Squash and merge では PR のタイトルが main のコミットの件名になるため、コミットと同じ形にそろえる
 - ユーザーが「#番号を進めて」と言ったら、ブランチの push と PR の作成までは Claude が行ってよい。**マージはユーザーが行う**（Claude はマージしない）
 - CI が落ちたら、同じブランチで直して push し直す

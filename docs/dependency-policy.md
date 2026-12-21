@@ -83,6 +83,8 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | 日付 | 対象 | 例外にした項目 | 理由 |
 |---|---|---|---|
 | 2026-12-20 | base64 0.3.0・logger 1.7.0（間接） | 最終リリースが1年超 | Ruby 本体のチームが管理する標準ライブラリの gem。アーカイブされておらず、既知の脆弱性もない |
-| 2026-12-20 | mini_mime 1.1.5・os 1.1.4・declarative 0.0.20・uber 0.1.0・trailblazer-option 0.1.2（間接） | 最終リリースが1年超 | googleauth・google-apis-core（Google 公式）が使う小さなライブラリ。アーカイブされておらず、bundler-audit で既知の脆弱性なし（2026-12-20） || 2026-12-20 | factory_bot_rails 6.5.1・mysql2 0.5.7・bundler-audit 0.9.3・rubocop-rails-omakase 1.1.0・solid_cache 1.0.10（直接） | 最終リリースが1年超 | Rails の標準や定番（thoughtbot・rubysec・Rails チーム）。リポジトリはどれも 2026 年に更新があり、アーカイブされていない。bundler-audit で既知の脆弱性なし |
+| 2026-12-20 | mini_mime 1.1.5・os 1.1.4・declarative 0.0.20・uber 0.1.0・trailblazer-option 0.1.2（間接） | 最終リリースが1年超 | googleauth・google-apis-core（Google 公式）が使う小さなライブラリ。アーカイブされておらず、bundler-audit で既知の脆弱性なし（2026-12-20） |
+| 2026-12-20 | factory_bot_rails 6.5.1・mysql2 0.5.7・bundler-audit 0.9.3・rubocop-rails-omakase 1.1.0・solid_cache 1.0.10（直接） | 最終リリースが1年超 | Rails の標準や定番（thoughtbot・rubysec・Rails チーム）。リポジトリはどれも 2026 年に更新があり、アーカイブされていない。bundler-audit で既知の脆弱性なし |
 | 2026-12-20 | crass 1.0.10（間接） | 公開から7日未満（6日） | 脆弱性（GHSA-r354-rvfx-wqvc: CSS サニタイザーのすり抜け）の修正版。古い版に固定すると脆弱性が残るため、4章の例外として最新を使う |
 | 2026-12-20 | backend の間接の依存 18個・frontend の間接の依存 21個 | 最終リリースが1年超 | すべてアーカイブされておらず、既知の脆弱性なし（bundler-audit・npm audit）。frontend の 195個はすべて公開から7日以上で、非推奨のものはない |
+| 2026-12-21 | Playwright のブラウザ（Chromium の画面なしで動く版） | 入手元（2章の表にない cdn.playwright.dev） | Playwright の公式の入手方法（`npx playwright install`）で、入れた Playwright の版に合うものだけが配布される。デバッグ用で、リポジトリの外（`~/.cache/ms-playwright/`）に置く |
