@@ -54,6 +54,11 @@ RSpec.describe Gmail::Client do
       expect(credentials).to have_received(:fetch_access_token!)
     end
 
+    it "通信の失敗なら ConnectionFailed" do
+      allow(credentials).to receive(:fetch_access_token!).and_raise(Signet::AuthorizationError, "Unexpected error: connection failed")
+      expect { client.granted_scopes }.to raise_error(Gmail::Authorizer::ConnectionFailed, /接続できませんでした/)
+    end
+
     it "トークンが無効なら NotAuthorized" do
       allow(credentials).to receive(:fetch_access_token!).and_raise(Signet::AuthorizationError, "invalid_grant")
       expect { client.granted_scopes }.to raise_error(Gmail::Authorizer::NotAuthorized, /認可し直して/)

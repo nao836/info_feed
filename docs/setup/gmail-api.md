@@ -37,7 +37,7 @@ info_feed が Gmail の求人通知メールを読むための設定。Google Cl
 ダウンロードした JSON は Windows の「ダウンロード」フォルダに入る。WSL のターミナルで次を実行する（`<名前>` は Windows のユーザー名）。
 
 ```bash
-mkdir -p ~/.config/info_feed
+mkdir -m 700 -p ~/.config/info_feed   # 自分だけが開けるフォルダにする
 mv /mnt/c/Users/<名前>/Downloads/client_secret_*.json ~/.config/info_feed/client_secret.json
 chmod 600 ~/.config/info_feed/client_secret.json   # 自分だけが読めるようにする
 ```
@@ -53,7 +53,7 @@ bin/rails gmail:authorize
 
 1. 表示された URL を、ブラウザの**シークレットウィンドウ**で開き、手順1のアカウントで許可する
 2. 「localhost に接続できません」というページになる（正常）。アドレスバーの URL をまるごとコピーし、ターミナルに貼り付けて Enter（貼った内容は画面に出ない）
-3. トークンが `~/.config/info_feed/tokens.yaml`（権限 600）に保存される
+3. トークンが `~/.config/info_feed/tokens.yaml`（権限 600）に保存される。読み取り専用以外の権限が付いていたら、保存せずに止まる（下の「トークンが漏れたとき」の1でアクセスを削除してから、やり直す）
 
 - 認可コードは一度しか使えず、PKCE（認可コードが漏れても、この処理以外では使えないようにする仕組み）で守られている。それでも、貼り付けた URL はチャットや Issue に貼らない
 - フォルダの場所は環境変数 `GMAIL_CONFIG_DIR` で変えられる（既定は `~/.config/info_feed`）。**リポジトリの中は指定できない**（Rails が止める）
@@ -65,7 +65,8 @@ bin/rails gmail:check
 ```
 
 - 「権限: …gmail.readonly」と「接続できました。直近7日のメール: N 件」が出れば成功。件名や差出人は出さない
-- 権限が広すぎるファイル（600・700 より広い）があると警告が出る。`chmod 600 ~/.config/info_feed/*.json ~/.config/info_feed/*.yaml` で直す
+- 権限が広すぎるファイル（600・700 より広い）があると警告が出て、自動で 700・600 に直る。ほかのユーザーもいる PC なら、広かったあいだに読まれた可能性があるので、認可し直す
+- 「Google に接続できませんでした」は通信の失敗。認可し直す必要はなく、時間をおいてもう一度実行する
 - 読み取り専用以外の権限が付いていたら止まる。下の「トークンが漏れたとき」の手順でアクセスを削除し、許可し直す
 
 ## トークンの扱い

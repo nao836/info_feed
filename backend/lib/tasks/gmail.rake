@@ -35,7 +35,8 @@ namespace :gmail do
     authorizer = Gmail::Authorizer.new
     problems = authorizer.permission_problems
     if problems.any?
-      puts "警告: 権限が広すぎます（chmod で直してください）"
+      # 権限は、読み書きの前に自動で 700・600 に直る。広かったあいだに読まれた可能性を知らせる
+      puts "警告: 権限が広すぎたため、700・600 に直します。ほかのユーザーがいる PC なら、念のため認可し直してください"
       problems.each { |problem| puts "  #{problem}" }
     end
 

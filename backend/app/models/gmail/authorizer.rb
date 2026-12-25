@@ -20,6 +20,10 @@ module Gmail
     class NotAuthorized < Error; end
     # 設定のフォルダの場所や権限が危ない
     class UnsafeConfig < Error; end
+    # 読み取り専用以外の権限が付いている
+    class TooBroadScope < Error; end
+    # Google に接続できない（通信の失敗など。認可し直す必要はない）
+    class ConnectionFailed < Error; end
 
     attr_reader :config_dir
 
@@ -35,8 +39,18 @@ module Gmail
     def credentials
       authorizer.get_credentials(USER_ID) or
         raise NotAuthorized, "Gmail の認可がまだです。bin/rails gmail:authorize を実行してください"
-    rescue Signet::AuthorizationError
-      raise NotAuthorized, "Gmail のトークンが無効です。bin/rails gmail:authorize で認可し直してください"
+    rescue Signet::AuthorizationError => e
+      raise self.class.token_error(e)
+    end
+
+    # トークンの更新の失敗を、原因ごとの例外にする。元の例外のメッセージは出さない（中身を確かめていないため）。
+    # googleauth は、通信の失敗をやり直したあと "Unexpected error" で始まる AuthorizationError にして投げる
+    def self.token_error(error)
+      if error.message.start_with?("Unexpected error")
+        ConnectionFailed.new("Google に接続できませんでした。時間をおいて、もう一度実行してください")
+      else
+        NotAuthorized.new("Gmail のトークンが無効です。bin/rails gmail:authorize で認可し直してください")
+      end
     end
 
     # 認可の画面の URL。PKCE（認可コードが漏れても、この verifier を持つ処理以外では使えないようにする仕組み）と、
@@ -45,10 +59,19 @@ module Gmail
       authorizer(code_verifier:).get_authorization_url(base_url: REDIRECT_URI, state:)
     end
 
-    # 認可コードをトークンに換えて保存する
+    # 認可コードをトークンに換えて保存する。前に広い権限を許可していると、それも付いてくることがある
+    # （googleauth は include_granted_scopes を付ける）ので、読み取り専用だけのときに限って保存する
     def store_credentials_from_code(code:, code_verifier:)
-      prepare_private_files!
-      authorizer(code_verifier:).get_and_store_credentials_from_code(user_id: USER_ID, code:, base_url: REDIRECT_URI)
+      user_authorizer = authorizer(code_verifier:)
+      credentials = user_authorizer.get_credentials_from_code(user_id: USER_ID, code:, base_url: REDIRECT_URI)
+      unless Array(credentials.granted_scopes) == [ SCOPE ]
+        raise TooBroadScope, "読み取り専用以外の権限が付いているため、保存しませんでした。" \
+                             "Google アカウントでアクセスを削除してから、認可し直してください（docs/setup/gmail-api.md）"
+      end
+
+      user_authorizer.store_credentials(USER_ID, credentials)
+    rescue Signet::AuthorizationError => e
+      raise self.class.token_error(e)
     end
 
     # 権限が広すぎるファイル・フォルダの一覧（空なら問題なし）
@@ -73,24 +96,36 @@ module Gmail
     def authorizer(code_verifier: nil)
       raise UnsafeConfig, "#{client_secret_path} がありません（docs/setup/gmail-api.md）" unless client_secret_path.exist?
 
+      prepare_private_files!
       client_id = Google::Auth::ClientId.from_file(client_secret_path.to_s)
       token_store = Google::Auth::Stores::FileTokenStore.new(file: token_path.to_s)
       Google::Auth::UserAuthorizer.new(client_id, SCOPE, token_store, callback_uri: REDIRECT_URI, code_verifier:)
     end
 
-    # トークンの保存先（YAML::Store）は、ファイルを権限の指定なしで作る（umask が 022 なら 644 になる）。
-    # 先に自分だけが読める権限で作っておく。保存は同じファイルへの上書きなので、権限はそのまま残る
+    # トークンの保存先（YAML::Store）は、読むだけのときもファイルを権限の指定なしで作る（umask が 022 なら 644 になる）。
+    # 読み書きの前に毎回、フォルダは 700、ファイルは 600 にそろえる（なければ 600 で作る）。
+    # 保存は同じファイルへの上書きなので、権限はそのまま残る
     def prepare_private_files!
       FileUtils.mkdir_p(config_dir, mode: 0o700)
-      File.open(token_path, File::WRONLY | File::CREAT, 0o600) { } unless token_path.exist?
+      config_dir.chmod(0o700)
+      File.open(token_path, File::WRONLY | File::CREAT, 0o600) { }
+      [ client_secret_path, token_path ].each { |path| path.chmod(0o600) }
     end
 
-    # トークンを Git に入れないため、リポジトリの中のフォルダは使わない
+    # トークンを Git に入れないため、リポジトリの中のフォルダは使わない。
+    # シンボリックリンクを通して中を指していないかも見るため、本当の場所どうしで比べる
     def ensure_outside_repository!
-      repository = Rails.root.parent.expand_path
-      return unless config_dir.to_s == repository.to_s || config_dir.to_s.start_with?("#{repository}/")
+      repository = Rails.root.parent.realpath.to_s
+      target = real_path(config_dir).to_s
+      return unless target == repository || target.start_with?("#{repository}/")
 
       raise UnsafeConfig, "GMAIL_CONFIG_DIR がリポジトリの中を指しています。リポジトリの外のフォルダにしてください"
+    end
+
+    # まだないフォルダは、あるところまでさかのぼって本当の場所に直す
+    def real_path(path)
+      existing = path.ascend.find(&:exist?)
+      existing.realpath.join(path.relative_path_from(existing))
     end
   end
 end

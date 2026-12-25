@@ -27,8 +27,8 @@ module Gmail
       credentials = @service.authorization
       credentials.fetch_access_token!
       Array(credentials.granted_scopes)
-    rescue Signet::AuthorizationError
-      raise Authorizer::NotAuthorized, "Gmail のトークンが無効です。bin/rails gmail:authorize で認可し直してください"
+    rescue Signet::AuthorizationError => e
+      raise Authorizer.token_error(e)
     end
 
     # 認証情報を持つので、中身を表示しない
