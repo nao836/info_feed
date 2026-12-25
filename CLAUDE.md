@@ -17,7 +17,7 @@ info_feed/
 │   └── pre-commit gitleaks でステージした差分の秘密情報を調べる
 ├── .github/
 │   ├── workflows/ci.yml  CI: Brakeman・bundler-audit・RuboCop・RSpec・oxlint・build・npm audit・gitleaks
-│   ├── dependabot.yml    依存の更新の知らせ（cooldown 7日）
+│   ├── dependabot.yml    依存の更新の知らせ（cooldown 7日）。リポジトリの設定で alerts・security updates・secret scanning・CodeQL も有効（docs/dependency-policy.md 5章）
 │   ├── ISSUE_TEMPLATE/   issue のテンプレート（機能・改善 / 不具合 / 設定・依存・文書）
 │   └── pull_request_template.md  PR の本文のテンプレート
 ├── docs/
