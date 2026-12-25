@@ -66,8 +66,15 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | gitleaks | コミットに秘密情報が入っていないか | コミットのたび（pre-commit フック、導入済み） |
 | Brakeman | Rails のコードの脆弱性 | `rails new` で入る。CI で動かす |
 | bundler-audit | gem の既知の脆弱性 | `rails new` で入る。CI で動かす |
-| `npm audit` | npm パッケージの既知の脆弱性 | 依存を足した・更新したとき |
-| Dependabot | 依存の更新・脆弱性の知らせ | GitHub に push したあと |
+| `npm audit` | npm パッケージの既知の脆弱性 | CI で動かす。依存を足した・更新したときは手元でも |
+| Dependabot（version updates） | 依存の更新の提案（7日ルールつき） | 毎週（`.github/dependabot.yml`） |
+| Dependabot alerts | 使っている gem・npm・GitHub Actions に、あとから公表された脆弱性の知らせ | 公表されたとき（リポジトリの設定。2026-12-25 に有効化） |
+| Dependabot security updates | 脆弱性を直す版への更新の PR を自動で作る（7日の待ちなし） | alerts が出たとき（リポジトリの設定。2026-12-25 に有効化） |
+| Secret scanning・push protection | push に秘密情報が入っていないか。入っていたら push を止める | push のたび（リポジトリの設定。有効） |
+| CodeQL（default setup） | Ruby・TypeScript のコードの危ない書き方（静的解析） | PR と main への push・毎週（リポジトリの設定。2026-12-25 に有効化。ファイルは足さない） |
+
+- CI の検査は PR と push のときにしか動かない。あとから公表された脆弱性は、Dependabot alerts で気づく（2026-12-25、#25 の bootsnap・rdoc は CI が落ちるまで気づけなかった）
+- bundler-audit 0.9.3 は最終リリースが1年を超えているが、使い続ける（6章の例外の表を参照）。脆弱性のデータベース（ruby-advisory-db）は毎日更新されていて、検査の確かさはこちらで決まる。Dependabot alerts は GitHub Advisory Database でも調べるので、bundler-audit だけに頼らない
 
 - npm のインストールスクリプト（入れるときに自動で実行されるプログラム）の扱い: 2026-12-20 時点で、スクリプトを持つ依存は fsevents（macOS 専用。WSL には入らない）だけ。依存を足すときは、ロックファイルの `hasInstallScript` を確かめる。npm の最新版にある許可リストの仕組み（`package.json` の `allowScripts`）が手元の npm 11.20 で使えるかは未確認
 

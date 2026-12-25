@@ -1,5 +1,6 @@
 # 依存の更新を知らせる（docs/dependency-policy.md）
-# cooldown: 公開から7日たった版だけを提案する（7日ルール）。脆弱性の修正（セキュリティ更新）は待たずに提案される
+# cooldown: 公開から7日たった版だけを提案する（7日ルール）。
+# 脆弱性の修正は、リポジトリの設定の Dependabot security updates（2026-12-25 に有効化）が待たずに PR を作る
 version: 2
 updates:
   - package-ecosystem: bundler
