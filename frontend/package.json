@@ -16,7 +16,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tanstack/react-query-devtools": "^5.108.7",
+    "@tanstack/react-query-devtools": "^5.108.8",
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tanstack/router-plugin": "^1.170.1",
     "@types/node": "^26.6.6",
