@@ -29,7 +29,7 @@ gem "googleauth", "~> 1.17", "<= 1.17.10" # 上限は下の7日ルールと同�
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", "<= 1.11.2", platforms: %i[ mri windows ], require: "debug/prelude"
+  gem "debug", "<= 1.12.1", platforms: %i[ mri windows ], require: "debug/prelude"
 
   # テスト（RSpec + FactoryBot）
   gem "rspec-rails"
