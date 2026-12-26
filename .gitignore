@@ -11,6 +11,7 @@ client_secret*.json
 credentials.json
 token.json
 token.yaml
+tokens.yaml
 
 # ===== 実際に受け取ったメール（個人情報を含む） =====
 # 実物はリポジトリの外（~/info_feed_samples/）に置く。念のためここでも除外する
