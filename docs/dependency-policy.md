@@ -55,9 +55,17 @@ gem・npm パッケージ・apt・単体のツールを入れるときのルー�
 | npm | `frontend/.npmrc` に `min-release-age=7` を書いた（2026-12-20。ロックファイルの全パッケージが公開から7日以上になることを確認済み） |
 | gem | 自動の仕組みは確かめていない。`bundle lock` のあと全 gem の公開日を調べ、7日未満のものは `backend/Gemfile` の末尾で一時的に上限を付ける（次に依存を更新するときに外す） |
 | 単体のツール・GitHub Actions | GitHub リリースの公開日を見る |
-| Dependabot | `.github/dependabot.yml` の `cooldown.default-days: 7` で、公開から7日たった版だけを提案させる（セキュリティ更新は待たずに提案される） |
+| Dependabot | `.github/dependabot.yml` の `cooldown.default-days: 7` で、公開から7日たった版だけを提案させる（セキュリティ更新は待たずに提案される）。**cooldown は提案した依存にしか効かず、一緒に上がる間接の依存には効かない**ので、マージの前に下の確かめ方で調べる |
 
 - **例外**: 脆弱性を直すための版は、7日待たずに入れてよい（npm は `min-release-age-exclude` でそのパッケージだけ外す）
+
+### ロックファイルが変わったときの確かめ方
+
+Dependabot の PR をマージする前、ロックファイルの衝突を直したとき、手で依存を更新したときは、上がった版・新しく入った版の**すべて**の公開日を確かめる。7日未満のものは元の版に戻すか、7日たつまで待つ。
+
+- Claude を使うとき: プロジェクトのスキル `release-age`（`.claude/skills/release-age/`）で、2つの版のロックファイルを比べて表にする
+- 手で確かめるとき: `git diff` で `Gemfile.lock`・`package-lock.json` の版の行を見て、rubygems.org・npmjs.com のページで公開日を調べる
+- 2026-12-26 の debug 1.11.2 → 1.12.0 の PR（#37）では、debug は公開から10日たっていたが、一緒に上がった rbs 4.4.0 は公開から3日だった。rbs は 4.3.0 のままにしてマージした
 
 ## 5. 継続的な検査
 
