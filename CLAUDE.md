@@ -51,6 +51,7 @@ info_feed/
 - `rails new` で外した機能: Minitest・Action Mailer / Mailbox / Text / Cable・Active Storage・Kamal・Thruster・Dockerfile・jbuilder（理由は設計書の決定ログ）。CI は `rails new` のものではなく、リポジトリ直下の `.github/` に自分で作った
 - 実際に受け取ったメールは、リポジトリの外の `~/info_feed_samples/` に置く（取得用の使い捨てスクリプトも `~/info_feed_samples/tools/`）
 - Google の OAuth クライアントの JSON とトークンは、リポジトリの外の `~/.config/info_feed/` に置く（権限は 600）。中身を表示したり会話に出したりしない
+  - 認可は `bin/rails gmail:authorize`（ユーザーが自分のターミナルで実行する）、確かめは `bin/rails gmail:check`（権限と件数だけを出す）。手順と、漏れたときの対応は `docs/setup/gmail-api.md`
 
 ## 環境
 
