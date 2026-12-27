@@ -107,7 +107,7 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
-    faraday (2.16.0)
+    faraday (2.17.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
@@ -135,7 +135,7 @@ GEM
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-logging-utils (0.2.2)
-    googleauth (1.17.10)
+    googleauth (1.18.0)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -389,7 +389,7 @@ DEPENDENCIES
   factory_bot_rails
   google-apis-core (<= 1.4.4)
   google-apis-gmail_v1 (~> 0.56)
-  googleauth (~> 1.17, <= 1.17.10)
+  googleauth (~> 1.18)
   json (<= 3.4.0)
   jwt (<= 3.4.0)
   msgpack (<= 1.8.7)
@@ -441,7 +441,7 @@ CHECKSUMS
   et-orbi (1.4.2) sha256=bb555dae668419cb24caa2a293a170e58be6d4df1e017c51f5030bdc133cd20c
   factory_bot (6.7.0) sha256=9cd9c5ae97939e900631b401d8a5e0b4e67a411e497aa47be83c897f8104299a
   factory_bot_rails (6.5.1) sha256=d3cc4851eae4dea8a665ec4a4516895045e710554d2b5ac9e68b94d351bc6d68
-  faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
+  faraday (2.17.0) sha256=03133b59bf91442cc161eca7300b5c923024d2f67100b651baf584ce3d6c081d
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
@@ -450,7 +450,7 @@ CHECKSUMS
   google-apis-gmail_v1 (0.56.0) sha256=f23afb53ea0eb7d8df292e4c683c8916dd7c5d1b7a9cf4783b203099ea2c3277
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
-  googleauth (1.17.10) sha256=c5b546ae7de156e32d6bc7830505c4fa7ccdad11c65ecf078d617f6c30f047b9
+  googleauth (1.18.0) sha256=aeba2c3e935384f0745f9b720b7dbc0e705e1c29c7e68d0b445f1251c004d336
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27

@@ -22,7 +22,7 @@ gem "bootsnap", require: false
 
 # Gmail API（読み取り専用）で求人メールを取得する（docs/design.md 7章）
 gem "google-apis-gmail_v1", "~> 0.56"
-gem "googleauth", "~> 1.17", "<= 1.17.10" # 上限は下の7日ルールと同じ理由（次に更新するときに外す）
+gem "googleauth", "~> 1.18" # 上限は下の7日ルールと同じ理由（次に更新するときに外す）
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
