@@ -107,7 +107,7 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
-    faraday (2.16.0)
+    faraday (2.17.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
@@ -120,7 +120,7 @@ GEM
       raabro (~> 1.4)
     globalid (1.5.0)
       activesupport (>= 6.1)
-    google-apis-core (1.4.4)
+    google-apis-core (1.4.7)
       addressable (~> 2.9)
       faraday (~> 2.13)
       faraday-follow_redirects (~> 0.3)
@@ -387,7 +387,7 @@ DEPENDENCIES
   date (<= 3.8.0)
   debug (<= 1.12.1)
   factory_bot_rails
-  google-apis-core (<= 1.4.4)
+  google-apis-core (<= 1.4.8)
   google-apis-gmail_v1 (~> 0.56)
   googleauth (~> 1.17, <= 1.17.10)
   json (<= 3.4.0)
@@ -441,12 +441,12 @@ CHECKSUMS
   et-orbi (1.4.2) sha256=bb555dae668419cb24caa2a293a170e58be6d4df1e017c51f5030bdc133cd20c
   factory_bot (6.7.0) sha256=9cd9c5ae97939e900631b401d8a5e0b4e67a411e497aa47be83c897f8104299a
   factory_bot_rails (6.5.1) sha256=d3cc4851eae4dea8a665ec4a4516895045e710554d2b5ac9e68b94d351bc6d68
-  faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
+  faraday (2.17.0) sha256=03133b59bf91442cc161eca7300b5c923024d2f67100b651baf584ce3d6c081d
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
-  google-apis-core (1.4.4) sha256=1b1b95b90cd8c24a0842734a01001573effb44e790707a40bf87f66ef9d9589d
+  google-apis-core (1.4.7) sha256=e9bb25a81ec8142ffeb7dc68300e90e66bf1b247dee8f75eb37aae10d971056b
   google-apis-gmail_v1 (0.56.0) sha256=f23afb53ea0eb7d8df292e4c683c8916dd7c5d1b7a9cf4783b203099ea2c3277
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
